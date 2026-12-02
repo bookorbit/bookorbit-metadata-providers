@@ -71,7 +71,7 @@
     {
       "key": "kakao",
       "name": "Kakao",
-      "summary": "Korean books and comics from Kakao: titles, covers, authors, publishers, descriptions, publication dates, ISBNs.",
+      "summary": "Korean books from Kakao: titles, covers, authors, publishers, descriptions, publication dates and ISBNs. Daum Search API scheduled to shut down on 2027-04-02.",
       "image": "ghcr.io/bookorbit/kakao-provider",
       "version": "0.1.0",
       "port": 8080,
@@ -79,8 +79,7 @@
       "homepage": "https://developers.kakao.com",
       "color": "#fee500",
       "mediaTypes": [
-        "book",
-        "comic"
+        "book"
       ],
       "languages": [
         "ko"

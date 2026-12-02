@@ -48,7 +48,6 @@ fn is_zero(value: &u32) -> bool {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct KakaoResponse {
-    #[serde(default)]
     pub documents: Vec<KakaoDocument>,
 }
 
@@ -233,6 +232,11 @@ fn is_valid_isbn13(value: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn kakao_response_requires_documents_field() {
+        assert!(serde_json::from_str::<KakaoResponse>(r#"{}"#).is_err());
+    }
 
     #[test]
     fn maps_kakao_book_document() {

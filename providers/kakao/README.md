@@ -4,6 +4,12 @@
 
 A Rust-based BookOrbit external metadata provider using Kakao's Daum Book Search API (`GET https://dapi.kakao.com/v3/search/book`).
 
+## API lifecycle notice
+
+Kakao has announced that the Daum Search APIs will stop accepting new use on **2027-01-02 00:00 KST** and will be discontinued on **2027-04-02 00:00 KST**. Only existing apps receive the transition period before shutdown. Do not deploy this provider for a new integration. Existing users should migrate to another metadata source before the shutdown date.
+
+The notice covers web, video, image, blog, book and cafe search APIs. This provider uses the Daum Book Search API. Kakao defines an existing app as one with a call to a covered API during the six months before the new-use cutoff (2026-07-02 through 2027-01-01). All dates are Korea Standard Time.
+
 ## Run
 
 ```yaml

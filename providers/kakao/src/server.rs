@@ -202,7 +202,10 @@ async fn lookup(
                     || book.isbn13 == normalized_id
                     || book.isbn10 == normalized_id
             })
-            .map(|book| Json(book).into_response())
+            .map(|mut book| {
+                book.provider_id = normalized_id.clone();
+                Json(book).into_response()
+            })
             .unwrap_or_else(|| error(StatusCode::NOT_FOUND, "Book not found")),
         Err(err) => upstream_error("lookup", err),
     }
@@ -390,6 +393,30 @@ mod tests {
         let (status, book) = get_json(&format!("{base}/book/9788996991342")).await;
         assert_eq!(status, StatusCode::OK);
         assert_eq!(book["providerId"], "9788996991342");
+        assert_eq!(
+            calls.load(Ordering::SeqCst),
+            1,
+            "lookup must resolve ISBN through the local mock"
+        );
+    }
+
+    #[tokio::test]
+    async fn lookup_preserves_requested_isbn10_provider_id_when_response_contains_isbn13() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let base = test_provider(Arc::new(AtomicU16::new(0)), calls.clone()).await;
+
+        // ISBN-10 only request should preserve the requested providerId, even if the upstream response contains ISBN-13.
+        let (status, book) = get_json(&format!("{base}/book/8996991341")).await;
+
+        assert_eq!(status, StatusCode::OK);
+
+        // The providerId should remain the same as the requested ISBN-10, even if the upstream response contains ISBN-13.
+        assert_eq!(book["providerId"], "8996991341");
+
+        // The updated ISBN information should be provided in the response.
+        assert_eq!(book["isbn10"], "8996991341");
+        assert_eq!(book["isbn13"], "9788996991342");
+
         assert_eq!(
             calls.load(Ordering::SeqCst),
             1,
