@@ -59,7 +59,7 @@ pub struct Yes24Envelope {
     pub message: String,
     pub error_code: Option<String>,
     #[serde(default)]
-    pub data: Yes24Data,
+    pub data: Option<Yes24Data>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -194,10 +194,15 @@ impl Yes24Item {
             vec![self.goods_sort_nm.trim().to_string()]
         };
 
-        let (isbn13, _isbn10) =
+        let (isbn13, isbn10) =
             pick_isbns(&[self.isbn13.clone(), self.isbn10.clone()], &self.isbn13);
-        let isbn = if isbn13.is_empty() {
-            normalize_isbn(&self.isbn10)
+
+        let isbn13_was_provided = is_valid_isbn13(&normalize_isbn(&self.isbn13));
+
+        let isbn = if isbn13_was_provided && !isbn13.is_empty() {
+            isbn13
+        } else if !isbn10.is_empty() {
+            isbn10
         } else {
             isbn13
         };
@@ -266,7 +271,7 @@ where
         .filter(|score| score.is_finite()))
 }
 
-fn normalize_isbn(value: &str) -> String {
+pub fn normalize_isbn(value: &str) -> String {
     value
         .chars()
         .filter(|c| c.is_ascii_digit() || *c == 'X' || *c == 'x')
@@ -276,10 +281,12 @@ fn normalize_isbn(value: &str) -> String {
 
 pub fn to_isbn13(isbn: &str) -> String {
     let isbn = normalize_isbn(isbn);
-    if isbn.len() == 13 && isbn.chars().all(|c| c.is_ascii_digit()) {
+    if isbn.len() == 13 && is_valid_isbn13(&isbn) {
         return isbn;
     }
-    if isbn.len() != 10 || !isbn[..9].chars().all(|c| c.is_ascii_digit()) {
+    // A 979 ISBN-13 cannot be inferred from ISBN-10. ISBN-10 lookup must use
+    // the upstream ISBN-10 search path and retain the ISBN-13 actually returned.
+    if isbn.len() != 10 || !is_valid_isbn10(&isbn) {
         return String::new();
     }
     let mut digits = format!("978{}", &isbn[..9]);
@@ -292,40 +299,102 @@ pub fn to_isbn13(isbn: &str) -> String {
     digits
 }
 
-fn list_contains_isbn(valid: &[String], preferred: &str) -> bool {
-    let preferred = normalize_isbn(preferred);
-    valid
+fn is_valid_isbn10(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    if bytes.len() != 10
+        || !bytes[..9].iter().all(|byte| byte.is_ascii_digit())
+        || !(bytes[9].is_ascii_digit() || bytes[9] == b'X')
+    {
+        return false;
+    }
+    let sum: u32 = bytes
         .iter()
-        .any(|candidate| candidate == &preferred || to_isbn13(candidate) == to_isbn13(&preferred))
+        .enumerate()
+        .map(|(i, byte)| {
+            let digit = if *byte == b'X' {
+                10
+            } else {
+                (*byte - b'0') as u32
+            };
+            digit * (10 - i as u32)
+        })
+        .sum();
+    sum.is_multiple_of(11)
 }
 
-/// Prefer the ISBN the client searched for when it identifies the same edition, while returning
-/// the corresponding ISBN-13 and only its matching ISBN-10.
+fn is_valid_isbn13(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    if bytes.len() != 13
+        || !bytes.iter().all(|byte| byte.is_ascii_digit())
+        || (!value.starts_with("978") && !value.starts_with("979"))
+    {
+        return false;
+    }
+    let sum: u32 = bytes[..12]
+        .iter()
+        .enumerate()
+        .map(|(i, byte)| (*byte - b'0') as u32 * if i % 2 == 0 { 1 } else { 3 })
+        .sum();
+    (10 - sum % 10) % 10 == (bytes[12] - b'0') as u32
+}
+
+fn list_contains_isbn(valid: &[String], preferred: &str) -> bool {
+    let preferred = normalize_isbn(preferred);
+    valid.iter().any(|candidate| {
+        candidate == &preferred
+            || (preferred.len() == 13 && candidate.len() == 10 && to_isbn13(candidate) == preferred)
+            || (preferred.len() == 10
+                && candidate.len() == 13
+                && to_isbn13(&preferred) == *candidate)
+    })
+}
+
+/// Prefer the ISBN the client searched for when it identifies the same edition,
+/// while retaining the ISBN-10 explicitly supplied by YES24.
 fn pick_isbns(list: &[String], preferred: &str) -> (String, String) {
     let valid: Vec<String> = list
         .iter()
         .map(|candidate| normalize_isbn(candidate))
-        .filter(|isbn| {
-            isbn.len() == 10 || (isbn.len() == 13 && isbn.chars().all(|c| c.is_ascii_digit()))
-        })
+        .filter(|isbn| is_valid_isbn10(isbn) || is_valid_isbn13(isbn))
         .collect();
+
     let preferred = normalize_isbn(preferred);
+
     let mut isbn13 = String::new();
+
     if !preferred.is_empty() && list_contains_isbn(&valid, &preferred) {
-        isbn13 = to_isbn13(&preferred);
+        if preferred.len() == 13 {
+            isbn13 = preferred.clone();
+        } else if let Some(actual_isbn13) = valid.iter().find(|isbn| isbn.len() == 13) {
+            isbn13 = actual_isbn13.clone();
+        }
     }
+
     if isbn13.is_empty() {
-        if let Some(first) = valid.iter().find(|isbn| isbn.len() == 13) {
-            isbn13 = to_isbn13(first);
-        } else if let Some(first) = valid.first() {
+        if let Some(first) = valid
+            .iter()
+            .find(|isbn| isbn.len() == 13 && is_valid_isbn13(isbn))
+        {
+            isbn13 = first.clone();
+        } else if let Some(first) = valid
+            .iter()
+            .find(|isbn| isbn.len() == 10 && is_valid_isbn10(isbn))
+        {
             isbn13 = to_isbn13(first);
         }
     }
+
+    // Preserve the actual ISBN-10 supplied by YES24.
+    // A 979 ISBN-13 cannot be converted back to ISBN-10.
     let isbn10 = valid
         .iter()
-        .find(|isbn| isbn.len() == 10 && !isbn13.is_empty() && to_isbn13(isbn) == isbn13)
+        .find(|isbn| {
+            isbn.len() == 10
+                && (isbn13.is_empty() || isbn13.starts_with("979") || to_isbn13(isbn) == isbn13)
+        })
         .cloned()
         .unwrap_or_default();
+
     (isbn13, isbn10)
 }
 
@@ -412,6 +481,61 @@ mod tests {
     use super::*;
 
     #[test]
+    fn isbn10_979_pair_uses_actual_isbn13_from_yes24() {
+        let (isbn13, isbn10) = pick_isbns(
+            &["9791168340770".to_string(), "1168340772".to_string()],
+            "1168340772",
+        );
+        assert_eq!(isbn13, "9791168340770");
+        assert_eq!(isbn10, "1168340772");
+        assert_eq!(to_isbn13("1168340772"), "9781168340771");
+    }
+
+    #[test]
+    fn yes24_envelope_accepts_null_data_as_empty_result() {
+        let envelope: Yes24Envelope =
+            serde_json::from_str(r#"{"success":true,"message":"","errorCode":null,"data":null}"#)
+                .unwrap();
+        assert!(envelope.data.is_none());
+    }
+
+    #[test]
+    fn into_metadata_prefers_isbn13_when_both_isbns_are_available() {
+        let item = Yes24Item {
+            isbn10: "1168340772".to_string(),
+            isbn13: "9791168340770".to_string(),
+            ..Default::default()
+        };
+
+        let metadata = item.into_metadata();
+
+        assert_eq!(metadata.isbn, "9791168340770");
+    }
+
+    #[test]
+    fn into_metadata_falls_back_to_isbn10_when_isbn13_is_missing() {
+        let item = Yes24Item {
+            isbn10: "1168340772".to_string(),
+            ..Default::default()
+        };
+
+        let metadata = item.into_metadata();
+
+        assert_eq!(metadata.isbn, "1168340772");
+    }
+
+    #[test]
+    fn does_not_pair_unrelated_isbn10_and_isbn13() {
+        let (isbn13, isbn10) = pick_isbns(
+            &["9788966260959".to_string(), "1168340772".to_string()],
+            "9788966260959",
+        );
+
+        assert_eq!(isbn13, "9788966260959");
+        assert_eq!(isbn10, "");
+    }
+
+    #[test]
     fn maps_extended_yes24_item() {
         let item: Yes24Item = serde_json::from_str(r#"{
           "itemId":12345678,"title":"클린 코드","subTitle":"애자일 소프트웨어 장인 정신",
@@ -461,7 +585,8 @@ mod tests {
             let envelope: Yes24Envelope = serde_json::from_str(fixture).unwrap();
             let item = envelope
                 .data
-                .items
+                .map(|data| data.items)
+                .unwrap_or_default()
                 .into_iter()
                 .find(|item| item.item_id == 116599423)
                 .unwrap();
@@ -522,11 +647,11 @@ mod tests {
     #[test]
     fn prefers_isbn13_and_converts_matching_isbn10() {
         let (isbn13, isbn10) = pick_isbns(
-            &["8966260957".to_string(), "9788966260959".to_string()],
-            "8966260957",
+            &["8966260950".to_string(), "9788966260959".to_string()],
+            "8966260950",
         );
         assert_eq!(isbn13, "9788966260959");
-        assert_eq!(isbn10, "8966260957");
+        assert_eq!(isbn10, "8966260950");
     }
 
     #[test]

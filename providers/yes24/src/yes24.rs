@@ -79,7 +79,14 @@ impl Client {
             .send()
             .await
             .map_err(|e| UpstreamError::Failed(e.to_string()))?;
-        let response = check_status(response).await?;
+        let response = match check_status(response).await {
+            Err(UpstreamError::NotFound) => {
+                return Err(UpstreamError::Failed(
+                    "YES24 /itemList returned HTTP 404".into(),
+                ));
+            }
+            result => result?,
+        };
         let envelope: Yes24Envelope = decode_limited(response).await?;
         if !envelope.success {
             return Err(UpstreamError::Failed(format!(
@@ -88,7 +95,7 @@ impl Client {
                 envelope.message
             )));
         }
-        Ok(envelope.data.items)
+        Ok(envelope.data.map(|data| data.items).unwrap_or_default())
     }
 
     pub async fn detail_by_item_id(
@@ -134,7 +141,12 @@ impl Client {
                 envelope.message
             )));
         }
-        Ok(envelope.data.items.into_iter().next())
+        Ok(envelope
+            .data
+            .map(|data| data.items)
+            .unwrap_or_default()
+            .into_iter()
+            .next())
     }
 
     pub async fn detail_by_isbn13(&self, isbn13: &str) -> Result<Option<Yes24Item>, UpstreamError> {
@@ -173,7 +185,12 @@ impl Client {
                 envelope.message
             )));
         }
-        Ok(envelope.data.items.into_iter().next())
+        Ok(envelope
+            .data
+            .map(|data| data.items)
+            .unwrap_or_default()
+            .into_iter()
+            .next())
     }
 }
 

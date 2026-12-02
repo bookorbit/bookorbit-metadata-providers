@@ -10,13 +10,48 @@ use serde::Serialize;
 use serde_json::json;
 
 use crate::author_normalizer::{author_names_match, normalize_author_query};
-use crate::mapping::{to_isbn13, BookMetadata, Yes24Item};
+use crate::mapping::{normalize_isbn, to_isbn13, BookMetadata, Yes24Item};
 use crate::yes24::{Client, UpstreamError};
 use crate::{Config, VERSION};
 
 const DEFAULT_LIMIT: usize = 5;
 const MAX_LIMIT: usize = 20;
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(25);
+
+fn valid_isbn_query(value: &str) -> bool {
+    let value = normalize_isbn(value);
+    if value.len() == 10 {
+        let bytes = value.as_bytes();
+        if !bytes[..9].iter().all(|b| b.is_ascii_digit())
+            || !(bytes[9].is_ascii_digit() || bytes[9] == b'X')
+        {
+            return false;
+        }
+        let sum: u32 = bytes
+            .iter()
+            .enumerate()
+            .map(|(i, b)| {
+                let digit = if *b == b'X' { 10 } else { (*b - b'0') as u32 };
+                digit * (10 - i as u32)
+            })
+            .sum();
+        return sum.is_multiple_of(11);
+    }
+    if value.len() == 13
+        && value.bytes().all(|b| b.is_ascii_digit())
+        && (value.starts_with("978") || value.starts_with("979"))
+    {
+        let bytes = value.as_bytes();
+        let sum: u32 = bytes[..12]
+            .iter()
+            .enumerate()
+            .map(|(i, b)| (*b - b'0') as u32 * if i % 2 == 0 { 1 } else { 3 })
+            .sum();
+        return (10 - sum % 10) % 10 == (bytes[12] - b'0') as u32;
+    }
+    false
+}
+
 const MAX_ID_LENGTH: usize = 20;
 
 #[derive(Clone)]
@@ -113,9 +148,16 @@ async fn search(
         _ => return error(StatusCode::BAD_REQUEST, "invalid category"),
     };
 
-    // Prefer exact ISBN-13 detail lookup whenever BookOrbit supplies an ISBN.
-    let isbn13 = to_isbn13(&query);
-    let fetched: Result<Vec<Yes24Item>, UpstreamError> = if isbn_first && !isbn13.is_empty() {
+    // ISBN-13 uses the exact detail endpoint. ISBN-10 is searched as-is:
+    // it must not be blindly rewritten as a 978 ISBN-13 (the pair may be 979).
+    let normalized_isbn = normalize_isbn(&query);
+    let isbn_valid = isbn_first && valid_isbn_query(&normalized_isbn);
+    let isbn13 = if isbn_valid && normalized_isbn.len() == 13 {
+        to_isbn13(&normalized_isbn)
+    } else {
+        String::new()
+    };
+    let fetched: Result<Vec<Yes24Item>, UpstreamError> = if isbn_valid && !isbn13.is_empty() {
         match tokio::time::timeout(REQUEST_TIMEOUT, state.yes24.detail_by_isbn13(&isbn13))
             .await
             .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into())))
@@ -132,7 +174,49 @@ async fn search(
             Ok(None) => Ok(Vec::new()),
             Err(error) => Err(error),
         }
+    } else if isbn_valid && normalized_isbn.len() == 10 {
+        match tokio::time::timeout(
+            REQUEST_TIMEOUT,
+            state.yes24.search(
+                &normalized_isbn,
+                category,
+                "DEFAULT",
+                page,
+                limit.max(20) as u32,
+            ),
+        )
+        .await
+        .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into())))
+        {
+            Ok(items) => {
+                let exact: Vec<Yes24Item> = items
+                    .into_iter()
+                    .filter(|item| normalize_isbn(&item.isbn10) == normalized_isbn)
+                    .collect();
+                if exact.is_empty() && !title_query.is_empty() {
+                    tokio::time::timeout(
+                        REQUEST_TIMEOUT,
+                        state.yes24.search(
+                            &title_query,
+                            category,
+                            sort,
+                            page,
+                            limit.max(20) as u32,
+                        ),
+                    )
+                    .await
+                    .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into())))
+                } else {
+                    Ok(exact)
+                }
+            }
+            Err(error) => Err(error),
+        }
     } else {
+        let fallback_query = if isbn_first { &title_query } else { &query };
+        if fallback_query.is_empty() {
+            return error(StatusCode::BAD_REQUEST, "query is required");
+        }
         let page_size =
             if !param("author").is_empty() || target == "person" || target == "publisher" {
                 100
@@ -141,7 +225,9 @@ async fn search(
             };
         tokio::time::timeout(
             REQUEST_TIMEOUT,
-            state.yes24.search(&query, category, sort, page, page_size),
+            state
+                .yes24
+                .search(fallback_query, category, sort, page, page_size),
         )
         .await
         .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into())))
@@ -185,11 +271,10 @@ async fn search(
             })
             .into_response()
         }
-        Err(UpstreamError::NotFound) => Json(SearchAnswer {
-            matches: Vec::new(),
-            partial: false,
-        })
-        .into_response(),
+        Err(UpstreamError::NotFound) => upstream_error(
+            "search",
+            UpstreamError::Failed("YES24 /itemList returned HTTP 404".into()),
+        ),
         Err(err) => upstream_error("search", err),
     }
 }
