@@ -11,6 +11,7 @@ release.
 | Provider | What it covers | Image |
 |---|---|---|
 | [AudioSilo](providers/audiosilo) | Audiobook metadata from the [AudioSilo Meta](https://meta.audiosilo.app) community catalogue | `ghcr.io/bookorbit/audiosilo-provider` |
+| [BnF](providers/bnf) | French books from the [Bibliothèque nationale de France](https://catalogue.bnf.fr): authors, editions, ISBN lookups, summaries, subjects, series and covers | `ghcr.io/bookorbit/bnf-provider` |
 | [Douban](providers/douban) | Chinese books from [book.douban.com](https://book.douban.com): titles, authors, publishers, ratings, ISBN lookups. No covers, which Douban serves only to its own pages | `ghcr.io/bookorbit/douban-provider` |
 | [FantLab](providers/fantlab) | Russian-language science fiction and fantasy from [fantlab.ru](https://fantlab.ru): works, editions by ISBN, series, genres, ratings | `ghcr.io/bookorbit/fantlab-provider` |
 | [J-Novel Club](providers/jnovelclub) | Light novels and manga published in English by [J-Novel Club](https://j-novel.club), with the volume number taken from the file's title | `ghcr.io/bookorbit/jnovelclub-provider` |
@@ -53,8 +54,8 @@ through it.
 | [`conformance/`](conformance) | Checks a running provider against the contract, no BookOrbit needed |
 
 Both starters serve the same made-up book, pass the same checks, and build into a container image
-under a few megabytes. The providers here are Rust because it ran the same provider in a third of
-Go's memory (see [MangaBaka](providers/mangabaka#why-rust)); Go builds with nothing but `go run`.
+under a few megabytes. Most providers here use Rust, which ran the same provider in a third of Go's
+memory (see [MangaBaka](providers/mangabaka#why-rust)); Go builds with nothing but `go run`.
 Any language that serves JSON over HTTP works.
 
 The [building guide](https://github.com/bookorbit/bookorbit/blob/main/docs/BUILDING_METADATA_PROVIDERS.md)

@@ -1,0 +1,22 @@
+<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/">
+<srw:numberOfRecords>1</srw:numberOfRecords>
+<srw:records>
+<srw:record>
+<srw:recordData>
+<mxc:record xmlns:mxc="info:lc/xmlns/marcxchange-v2" format="UNIMARC" id="ark:/12148/cb443867686" type="Bibliographic">
+<mxc:leader>     nkm  22        450 </mxc:leader>
+<mxc:datafield tag="010" ind1=" " ind2=" ">
+<mxc:subfield code="a">9782215127390</mxc:subfield>
+<mxc:subfield code="b">ss bte</mxc:subfield>
+<mxc:subfield code="d">13,90 EUR</mxc:subfield>
+</mxc:datafield>
+<mxc:datafield tag="200" ind1="1" ind2=" ">
+<mxc:subfield code="a">&#136;Le Petit Prince. Le &#137;mémo du Petit Prince</mxc:subfield>
+<mxc:subfield code="e">Le Petit Prince pour les enfants</mxc:subfield>
+<mxc:subfield code="e">[Carte à jouer]</mxc:subfield>
+</mxc:datafield>
+</mxc:record>
+</srw:recordData>
+</srw:record>
+</srw:records>
+</srw:searchRetrieveResponse>
