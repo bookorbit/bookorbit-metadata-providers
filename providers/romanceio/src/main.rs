@@ -12,7 +12,7 @@ use axum::routing::get;
 use axum::{Json, Router};
 use serde_json::json;
 
-use romanceio::{Query, Resolver, RomanceIo, Source, SourceError};
+use romanceio::{Query, RomanceIo, Source, SourceError};
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 const DEFAULT_LIMIT: usize = 5;
@@ -46,20 +46,7 @@ async fn main() {
     let auth_token = std::env::var("AUTH_TOKEN")
         .ok()
         .filter(|token| !token.is_empty());
-    let resolver = std::env::var("FLARESOLVERR_URL")
-        .ok()
-        .filter(|url| !url.trim().is_empty())
-        .map(|url| {
-            Resolver::new(
-                url.trim(),
-                env("FLARESOLVERR_SESSION", "bookorbit-romanceio"),
-            )
-            .expect("invalid resolver configuration")
-        });
-    if resolver.is_some() {
-        eprintln!("[provider] [start] optional FlareSolverr transport enabled");
-    }
-    let source = RomanceIo::new(&site, &user_agent, 1, Duration::from_millis(1000), resolver);
+    let source = RomanceIo::new(&site, &user_agent, 1, Duration::from_millis(1000));
     let app = routes(source, auth_token);
 
     let port_number = port.parse::<u16>().expect("PORT must be a port number");
@@ -322,5 +309,38 @@ mod tests {
             StatusCode::OK
         );
         assert_eq!(get(app(), "/provider/info", None).await.0, StatusCode::OK);
+    }
+
+    #[tokio::test]
+    async fn upstream_challenges_and_rate_limits_keep_distinct_statuses() {
+        let upstream = Router::new()
+            .route(
+                "/books/000000000000000000000000",
+                axum::routing::get(|| async {
+                    (StatusCode::TOO_MANY_REQUESTS, [(header::RETRY_AFTER, "42")])
+                }),
+            )
+            .fallback(|| async { (StatusCode::FORBIDDEN, [("cf-mitigated", "challenge")]) });
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let site = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
+        let app = routes(RomanceIo::new(&site, "test", 1, Duration::ZERO), None);
+
+        for uri in ["/search?query=Pride", "/book/5484ecd47a5936fb0405756c"] {
+            let (status, body) = get(app.clone(), uri, None).await;
+            assert_eq!(status, StatusCode::BAD_GATEWAY);
+            assert_eq!(body, r#"{"error":"romance.io is unavailable"}"#);
+        }
+
+        let response = app
+            .oneshot(
+                HttpRequest::get("/book/000000000000000000000000")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::TOO_MANY_REQUESTS);
+        assert_eq!(response.headers()[header::RETRY_AFTER], "42");
     }
 }
