@@ -85,7 +85,7 @@ impl Client {
         let response = request
             .send()
             .await
-            .map_err(|e| UpstreamError::Failed(e.to_string()))?;
+            .map_err(|e| UpstreamError::Failed(e.without_url().to_string()))?;
         let status = response.status();
         if status == StatusCode::UNAUTHORIZED || status == StatusCode::FORBIDDEN {
             return Err(UpstreamError::Unauthorized);
@@ -119,7 +119,7 @@ async fn decode_limited<T: DeserializeOwned>(
     while let Some(chunk) = stream
         .chunk()
         .await
-        .map_err(|e| UpstreamError::Failed(e.to_string()))?
+        .map_err(|e| UpstreamError::Failed(e.without_url().to_string()))?
     {
         if body.len() + chunk.len() > MAX_BODY_BYTES {
             return Err(UpstreamError::Failed("Kakao response too large".into()));

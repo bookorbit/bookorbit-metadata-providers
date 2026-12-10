@@ -82,7 +82,7 @@ BookOrbit의 외부 메타데이터 프로바이더 URL은 같은 Compose 네트
 검색 파라미터:
 
 - `query`: 필수. 검색어
-- `isbn`: `query`보다 우선합니다. ISBN-13 또는 ISBN-10을 상세 API로 조회하고, 결과가 없으면 제목 검색으로 대체합니다.
+- `isbn`: 유효한 ISBN은 `query`보다 우선합니다. ISBN-13은 상세 API로 조회하고, ISBN-10은 상품 검색 결과에서 ISBN-10이 정확히 일치하는 상품을 찾습니다. ISBN이 유효하지 않거나 지원하는 상품을 찾지 못하면, 제목이 제공된 경우 제목으로 검색합니다.
 - `target`: `title`, `isbn`, `publisher`, `person`. YES24 검색 API에는 동일한 target 필드가 없으므로 ISBN13은 상세 조회 API를 사용하고, 출판사/저자 필터는 반환된 검색 결과에 로컬 적용합니다.
 - `author`: 검색 결과 저자 문자열 필터
 - `sort`: `accuracy`(YES24 `DEFAULT`) 또는 `latest`(YES24 `RECENT`)

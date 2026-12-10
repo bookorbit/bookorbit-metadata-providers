@@ -78,8 +78,8 @@ impl Client {
             ])
             .send()
             .await
-            .map_err(|e| UpstreamError::Failed(e.to_string()))?;
-        let response = match check_status(response).await {
+            .map_err(|e| UpstreamError::Failed(e.without_url().to_string()))?;
+        let response = match check_status(response) {
             Err(UpstreamError::NotFound) => {
                 return Err(UpstreamError::Failed(
                     "YES24 /itemList returned HTTP 404".into(),
@@ -89,11 +89,7 @@ impl Client {
         };
         let envelope: Yes24Envelope = decode_limited(response).await?;
         if !envelope.success {
-            return Err(UpstreamError::Failed(format!(
-                "YES24 API error {}: {}",
-                envelope.error_code.unwrap_or_default(),
-                envelope.message
-            )));
+            return Err(UpstreamError::Failed("YES24 API error response".into()));
         }
         Ok(envelope.data.map(|data| data.items).unwrap_or_default())
     }
@@ -120,8 +116,8 @@ impl Client {
             ])
             .send()
             .await
-            .map_err(|e| UpstreamError::Failed(e.to_string()))?;
-        let response = match check_status(response).await {
+            .map_err(|e| UpstreamError::Failed(e.without_url().to_string()))?;
+        let response = match check_status(response) {
             Ok(response) => response,
             Err(UpstreamError::NotFound) => return Ok(None),
             Err(err) => return Err(err),
@@ -135,11 +131,7 @@ impl Client {
             {
                 return Ok(None);
             }
-            return Err(UpstreamError::Failed(format!(
-                "YES24 API error {}: {}",
-                envelope.error_code.unwrap_or_default(),
-                envelope.message
-            )));
+            return Err(UpstreamError::Failed("YES24 API error response".into()));
         }
         Ok(envelope
             .data
@@ -164,8 +156,8 @@ impl Client {
             .query(&[("searchType", "ISBN13"), ("query", isbn13), ("detail", "Y")])
             .send()
             .await
-            .map_err(|e| UpstreamError::Failed(e.to_string()))?;
-        let response = match check_status(response).await {
+            .map_err(|e| UpstreamError::Failed(e.without_url().to_string()))?;
+        let response = match check_status(response) {
             Ok(response) => response,
             Err(UpstreamError::NotFound) => return Ok(None),
             Err(err) => return Err(err),
@@ -179,11 +171,7 @@ impl Client {
             {
                 return Ok(None);
             }
-            return Err(UpstreamError::Failed(format!(
-                "YES24 API error {}: {}",
-                envelope.error_code.unwrap_or_default(),
-                envelope.message
-            )));
+            return Err(UpstreamError::Failed("YES24 API error response".into()));
         }
         Ok(envelope
             .data
@@ -202,7 +190,7 @@ async fn decode_limited<T: DeserializeOwned>(
     while let Some(chunk) = stream
         .chunk()
         .await
-        .map_err(|e| UpstreamError::Failed(e.to_string()))?
+        .map_err(|e| UpstreamError::Failed(e.without_url().to_string()))?
     {
         if body.len() + chunk.len() > MAX_BODY_BYTES {
             return Err(UpstreamError::Failed("YES24 response too large".into()));
@@ -213,7 +201,7 @@ async fn decode_limited<T: DeserializeOwned>(
         .map_err(|e| UpstreamError::Failed(format!("invalid JSON response: {e}")))
 }
 
-async fn check_status(response: reqwest::Response) -> Result<reqwest::Response, UpstreamError> {
+fn check_status(response: reqwest::Response) -> Result<reqwest::Response, UpstreamError> {
     let status = response.status();
     if status.is_success() {
         return Ok(response);
@@ -235,10 +223,8 @@ async fn check_status(response: reqwest::Response) -> Result<reqwest::Response, 
             retry_after_seconds,
         });
     }
-    let body = response.text().await.unwrap_or_default();
     Err(UpstreamError::Failed(format!(
-        "HTTP {status}: {}",
-        body.chars().take(300).collect::<String>()
+        "YES24 API answered {status}"
     )))
 }
 

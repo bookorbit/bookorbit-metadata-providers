@@ -10,47 +10,13 @@ use serde::Serialize;
 use serde_json::json;
 
 use crate::author_normalizer::{author_names_match, normalize_author_query};
-use crate::mapping::{normalize_isbn, to_isbn13, BookMetadata, Yes24Item};
+use crate::mapping::{is_valid_isbn10, is_valid_isbn13, normalize_isbn, BookMetadata, Yes24Item};
 use crate::yes24::{Client, UpstreamError};
 use crate::{Config, VERSION};
 
 const DEFAULT_LIMIT: usize = 5;
 const MAX_LIMIT: usize = 20;
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(25);
-
-fn valid_isbn_query(value: &str) -> bool {
-    let value = normalize_isbn(value);
-    if value.len() == 10 {
-        let bytes = value.as_bytes();
-        if !bytes[..9].iter().all(|b| b.is_ascii_digit())
-            || !(bytes[9].is_ascii_digit() || bytes[9] == b'X')
-        {
-            return false;
-        }
-        let sum: u32 = bytes
-            .iter()
-            .enumerate()
-            .map(|(i, b)| {
-                let digit = if *b == b'X' { 10 } else { (*b - b'0') as u32 };
-                digit * (10 - i as u32)
-            })
-            .sum();
-        return sum.is_multiple_of(11);
-    }
-    if value.len() == 13
-        && value.bytes().all(|b| b.is_ascii_digit())
-        && (value.starts_with("978") || value.starts_with("979"))
-    {
-        let bytes = value.as_bytes();
-        let sum: u32 = bytes[..12]
-            .iter()
-            .enumerate()
-            .map(|(i, b)| (*b - b'0') as u32 * if i % 2 == 0 { 1 } else { 3 })
-            .sum();
-        return (10 - sum % 10) % 10 == (bytes[12] - b'0') as u32;
-    }
-    false
-}
 
 const MAX_ID_LENGTH: usize = 20;
 
@@ -78,7 +44,7 @@ async fn info(State(state): State<AppState>) -> Response {
         "key": "yes24",
         "mediaTypes": ["book", "comic"],
         "lookup": true,
-        "supportedFields": ["title", "subtitle", "description", "cover", "authors", "publisher", "isbn", "publishedYear", "publishedDate", "pageCount", "seriesName", "communityRating", "genres"],
+        "supportedFields": ["title", "subtitle", "description", "cover", "authors", "publisher", "isbn", "publishedYear", "pageCount", "seriesName", "communityRating", "genres"],
         "searchParams": ["isbn", "language", "limit"],
         "idMaxLength": MAX_ID_LENGTH,
         "coverShape": "portrait",
@@ -150,20 +116,17 @@ async fn search(
 
     // ISBN-13 uses the exact detail endpoint. ISBN-10 is searched as-is:
     // it must not be blindly rewritten as a 978 ISBN-13 (the pair may be 979).
-    let normalized_isbn = normalize_isbn(&query);
-    let isbn_valid = isbn_first && valid_isbn_query(&normalized_isbn);
-    let isbn13 = if isbn_valid && normalized_isbn.len() == 13 {
-        to_isbn13(&normalized_isbn)
-    } else {
-        String::new()
-    };
-    let fetched: Result<Vec<Yes24Item>, UpstreamError> = if isbn_valid && !isbn13.is_empty() {
-        match tokio::time::timeout(REQUEST_TIMEOUT, state.yes24.detail_by_isbn13(&isbn13))
-            .await
-            .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into())))
+    let normalized_isbn = normalize_isbn(isbn);
+    let fetched: Result<Vec<Yes24Item>, UpstreamError> = if is_valid_isbn13(&normalized_isbn) {
+        match tokio::time::timeout(
+            REQUEST_TIMEOUT,
+            state.yes24.detail_by_isbn13(&normalized_isbn),
+        )
+        .await
+        .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into())))
         {
-            Ok(Some(item)) => Ok(vec![item]),
-            Ok(None) if !title_query.is_empty() => tokio::time::timeout(
+            Ok(Some(item)) if item.is_supported_media() => Ok(vec![item]),
+            Ok(_) if !title_query.is_empty() => tokio::time::timeout(
                 REQUEST_TIMEOUT,
                 state
                     .yes24
@@ -171,10 +134,10 @@ async fn search(
             )
             .await
             .unwrap_or_else(|_| Err(UpstreamError::Failed("request timed out".into()))),
-            Ok(None) => Ok(Vec::new()),
+            Ok(_) => Ok(Vec::new()),
             Err(error) => Err(error),
         }
-    } else if isbn_valid && normalized_isbn.len() == 10 {
+    } else if is_valid_isbn10(&normalized_isbn) {
         match tokio::time::timeout(
             REQUEST_TIMEOUT,
             state.yes24.search(
@@ -191,6 +154,7 @@ async fn search(
             Ok(items) => {
                 let exact: Vec<Yes24Item> = items
                     .into_iter()
+                    .filter(Yes24Item::is_supported_media)
                     .filter(|item| normalize_isbn(&item.isbn10) == normalized_isbn)
                     .collect();
                 if exact.is_empty() && !title_query.is_empty() {
@@ -353,10 +317,28 @@ fn error(status: StatusCode, message: &str) -> Response {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashMap;
     use std::sync::atomic::{AtomicU16, AtomicUsize, Ordering};
 
     const SEARCH_FIXTURE: &str = include_str!("../testdata/response-search.json");
     const DETAIL_FIXTURE: &str = include_str!("../testdata/response-detail-isbn13.json");
+    const NOT_FOUND_FIXTURE: &str = include_str!("../testdata/response-detail-not-found.json");
+    const AUDIOBOOK_ISBN13: &str = "9791189995225";
+    const AUDIOBOOK_ISBN10: &str = "1189995220";
+
+    fn audiobook_only_fixture() -> serde_json::Value {
+        let mut body: serde_json::Value = serde_json::from_str(SEARCH_FIXTURE).unwrap();
+        let mut audiobook = body["data"]["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|item| item["isbn13"] == AUDIOBOOK_ISBN13)
+            .unwrap()
+            .clone();
+        audiobook["isbn10"] = json!(AUDIOBOOK_ISBN10);
+        body["data"]["items"] = json!([audiobook]);
+        body
+    }
 
     async fn mock_yes24(status: Arc<AtomicU16>, calls: Arc<AtomicUsize>) -> String {
         let app = Router::new()
@@ -365,7 +347,7 @@ mod tests {
                 get({
                     let status = status.clone();
                     let calls = calls.clone();
-                    move || {
+                    move |Query(params): Query<HashMap<String, String>>| {
                         let status = status.clone();
                         let calls = calls.clone();
                         async move {
@@ -378,8 +360,14 @@ mod tests {
                                 )
                                     .into_response();
                             }
-                            Json(serde_json::from_str::<serde_json::Value>(SEARCH_FIXTURE).unwrap())
-                                .into_response()
+                            let body = if params.get("query").map(String::as_str)
+                                == Some(AUDIOBOOK_ISBN10)
+                            {
+                                audiobook_only_fixture()
+                            } else {
+                                serde_json::from_str(SEARCH_FIXTURE).unwrap()
+                            };
+                            Json(body).into_response()
                         }
                     }
                 }),
@@ -389,7 +377,7 @@ mod tests {
                 get({
                     let status = status.clone();
                     let calls = calls.clone();
-                    move || {
+                    move |Query(params): Query<HashMap<String, String>>| {
                         let status = status.clone();
                         let calls = calls.clone();
                         async move {
@@ -402,8 +390,14 @@ mod tests {
                                 )
                                     .into_response();
                             }
-                            Json(serde_json::from_str::<serde_json::Value>(DETAIL_FIXTURE).unwrap())
-                                .into_response()
+                            let body = match params.get("query").map(String::as_str) {
+                                Some(AUDIOBOOK_ISBN13) => audiobook_only_fixture(),
+                                Some("999999" | "9780140328721") => {
+                                    serde_json::from_str(NOT_FOUND_FIXTURE).unwrap()
+                                }
+                                _ => serde_json::from_str(DETAIL_FIXTURE).unwrap(),
+                            };
+                            Json(body).into_response()
                         }
                     }
                 }),
@@ -474,6 +468,54 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn unsupported_isbn_matches_fall_back_to_title_search() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let base = test_provider(Arc::new(AtomicU16::new(0)), calls.clone()).await;
+        for isbn in [AUDIOBOOK_ISBN13, AUDIOBOOK_ISBN10] {
+            let (status, body) = get_json(&format!(
+                "{base}/search?query=%EB%AF%B8%EC%9B%80&isbn={isbn}"
+            ))
+            .await;
+            assert_eq!(status, StatusCode::OK);
+            assert_eq!(body["matches"][0]["providerId"], "116599423");
+        }
+        assert_eq!(calls.load(Ordering::SeqCst), 4);
+    }
+
+    #[tokio::test]
+    async fn placeholder_isbn_is_rejected_before_calling_upstream() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let base = test_provider(Arc::new(AtomicU16::new(0)), calls.clone()).await;
+        let (status, _) = get_json(&format!("{base}/search?isbn=0000000000")).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert_eq!(calls.load(Ordering::SeqCst), 0);
+
+        let (status, body) = get_json(&format!(
+            "{base}/search?query=%EB%AF%B8%EC%9B%80&isbn=0000000000"
+        ))
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(body["matches"][0]["providerId"], "116599423");
+        assert_eq!(calls.load(Ordering::SeqCst), 1);
+    }
+
+    #[tokio::test]
+    async fn null_detail_data_is_a_lookup_miss_and_allows_title_fallback() {
+        let calls = Arc::new(AtomicUsize::new(0));
+        let base = test_provider(Arc::new(AtomicU16::new(0)), calls.clone()).await;
+        let (status, _) = get_json(&format!("{base}/book/999999")).await;
+        assert_eq!(status, StatusCode::NOT_FOUND);
+
+        let (status, body) = get_json(&format!(
+            "{base}/search?query=%EB%AF%B8%EC%9B%80&isbn=9780140328721"
+        ))
+        .await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(body["matches"][0]["providerId"], "116599423");
+        assert_eq!(calls.load(Ordering::SeqCst), 3);
+    }
+
+    #[tokio::test]
     async fn lookup_fetches_detail_from_local_upstream() {
         let calls = Arc::new(AtomicUsize::new(0));
         let base = test_provider(Arc::new(AtomicU16::new(0)), calls.clone()).await;
@@ -489,11 +531,14 @@ mod tests {
 
     #[tokio::test]
     async fn upstream_error_is_mapped_to_bad_gateway() {
-        let calls = Arc::new(AtomicUsize::new(0));
-        let base = test_provider(Arc::new(AtomicU16::new(500)), calls.clone()).await;
-        let (status, _) = get_json(&format!("{base}/search?query=test")).await;
-        assert_eq!(status, StatusCode::BAD_GATEWAY);
-        assert_eq!(calls.load(Ordering::SeqCst), 1);
+        for upstream_status in [404, 500] {
+            let calls = Arc::new(AtomicUsize::new(0));
+            let base =
+                test_provider(Arc::new(AtomicU16::new(upstream_status)), calls.clone()).await;
+            let (status, _) = get_json(&format!("{base}/search?query=test")).await;
+            assert_eq!(status, StatusCode::BAD_GATEWAY);
+            assert_eq!(calls.load(Ordering::SeqCst), 1);
+        }
     }
 
     #[tokio::test]

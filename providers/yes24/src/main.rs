@@ -5,7 +5,7 @@ mod yes24;
 
 use std::sync::Arc;
 
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.1.1";
 
 #[derive(Clone)]
 pub struct Config {

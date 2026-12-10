@@ -44,7 +44,7 @@ async fn info(State(state): State<AppState>) -> Response {
         "key": "kakao",
         "mediaTypes": ["book"],
         "lookup": true,
-        "supportedFields": ["title", "description", "cover", "authors", "publisher", "publishedYear", "publishedDate", "isbn"],
+        "supportedFields": ["title", "description", "cover", "authors", "publisher", "publishedYear", "isbn"],
         "searchParams": ["isbn", "language", "limit"],
         "idMaxLength": MAX_ID_LENGTH,
         "coverShape": "portrait",

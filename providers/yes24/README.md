@@ -83,7 +83,7 @@ If BookOrbit and this provider share a Compose network, configure the external p
 Search parameters:
 
 - `query`: Required search term.
-- `isbn`: Takes precedence over `query`; ISBN-13 or ISBN-10 is resolved through the detail API, then falls back to title search when no item is found.
+- `isbn`: A valid ISBN takes precedence over `query`. ISBN-13 uses the detail API, and ISBN-10 uses product search with an exact ISBN-10 match. When a title is supplied, the provider searches by title if the ISBN is invalid or finds no supported item.
 - `target`: `title`, `isbn`, `publisher` or `person`. The YES24 search API does not expose an equivalent target field. ISBN-13 uses the detail API; publisher and author filters are applied locally to returned search results.
 - `author`: Filter search results by author string.
 - `sort`: `accuracy` (YES24 `DEFAULT`) or `latest` (YES24 `RECENT`).

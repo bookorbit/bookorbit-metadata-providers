@@ -55,8 +55,6 @@ fn is_zero(value: &u32) -> bool {
 pub struct Yes24Envelope {
     #[serde(default)]
     pub success: bool,
-    #[serde(default)]
-    pub message: String,
     pub error_code: Option<String>,
     #[serde(default)]
     pub data: Option<Yes24Data>,
@@ -299,11 +297,12 @@ pub fn to_isbn13(isbn: &str) -> String {
     digits
 }
 
-fn is_valid_isbn10(value: &str) -> bool {
+pub fn is_valid_isbn10(value: &str) -> bool {
     let bytes = value.as_bytes();
     if bytes.len() != 10
         || !bytes[..9].iter().all(|byte| byte.is_ascii_digit())
         || !(bytes[9].is_ascii_digit() || bytes[9] == b'X')
+        || bytes[..9] == *b"000000000"
     {
         return false;
     }
@@ -322,11 +321,12 @@ fn is_valid_isbn10(value: &str) -> bool {
     sum.is_multiple_of(11)
 }
 
-fn is_valid_isbn13(value: &str) -> bool {
+pub fn is_valid_isbn13(value: &str) -> bool {
     let bytes = value.as_bytes();
     if bytes.len() != 13
         || !bytes.iter().all(|byte| byte.is_ascii_digit())
         || (!value.starts_with("978") && !value.starts_with("979"))
+        || bytes[3..12] == *b"000000000"
     {
         return false;
     }
