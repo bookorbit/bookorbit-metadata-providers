@@ -12,7 +12,7 @@ the value available to field rules, filters and book details without changing th
 ```yaml
 services:
   romanceio:
-    image: ghcr.io/bookorbit/romanceio-provider:0.1.0
+    image: ghcr.io/bookorbit/romanceio-provider:0.1.1
     restart: unless-stopped
 ```
 
@@ -34,10 +34,13 @@ HTTP; only an explicit Cloudflare challenge enables the configured browser trans
 ```yaml
 services:
   romanceio:
-    image: ghcr.io/jadehawk/romanceio-provider:0.1.1
+    image: ghcr.io/bookorbit/romanceio-provider:0.1.1
     restart: unless-stopped
     environment:
       FLARESOLVERR_URL: http://flaresolverr:8191
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    restart: unless-stopped
 ```
 
 Keep the resolver on a private Docker network. In BookOrbit, set the external provider timeout to
