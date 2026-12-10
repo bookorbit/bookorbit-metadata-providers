@@ -17,6 +17,23 @@
       "languages": []
     },
     {
+      "key": "bnf",
+      "name": "BnF",
+      "summary": "French books from the Bibliothèque nationale de France catalogue: titles, authors, publishers, dates, ISBN lookups, page counts, summaries, subjects, series and covers.",
+      "image": "ghcr.io/wabiiz/bookorbit-bnf-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/WaBiiZ/bookorbit-bnf-provider",
+      "homepage": "https://catalogue.bnf.fr",
+      "color": "#00548c",
+      "mediaTypes": [
+        "book"
+      ],
+      "languages": [
+        "fr"
+      ]
+    },
+    {
       "key": "databazeknih",
       "name": "Databáze knih",
       "summary": "Czech and Slovak books, audiobooks and Czech translations from Databáze knih: descriptions, covers, series, genres, ratings, ISBN lookups, narrators and running times.",
