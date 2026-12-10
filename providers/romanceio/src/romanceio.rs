@@ -352,7 +352,6 @@ impl Client {
             .map_err(failed)?;
 
         match response.status().as_u16() {
-            404 => return Err(SourceError::NotFound),
             429 => {
                 let retry_after_seconds = retry_after(response.headers());
                 self.pause(Duration::from_secs(retry_after_seconds));
@@ -360,12 +359,17 @@ impl Client {
                     retry_after_seconds,
                 });
             }
-            200..=299 => {}
-            403 => {
+            _ if response
+                .headers()
+                .get("cf-mitigated")
+                .is_some_and(|value| value == "challenge") =>
+            {
                 return Err(SourceError::Failed(
-                    "romance.io denied the request, possibly through Cloudflare".into(),
+                    "romance.io returned a Cloudflare challenge".into(),
                 ))
             }
+            404 => return Err(SourceError::NotFound),
+            200..=299 => {}
             status => return Err(SourceError::Failed(format!("romance.io answered {status}"))),
         }
 
@@ -902,6 +906,32 @@ mod tests {
                 retry_after_seconds: 42
             })
         ));
+    }
+
+    #[tokio::test]
+    async fn challenged_book_details_leave_search_partial() {
+        let site = serve(
+            Router::new()
+                .route("/json/search_books", get(|| async { SEARCH_JSON }))
+                .route(
+                    "/books/{id}",
+                    get(|| async { (StatusCode::OK, [("cf-mitigated", "challenge")]) }),
+                ),
+        )
+        .await;
+        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO);
+        let answer = source
+            .search(&Query {
+                title: "Pride and Prejudice".into(),
+                limit: 1,
+                ..Query::default()
+            })
+            .await
+            .unwrap();
+
+        assert!(answer.partial);
+        assert_eq!(answer.matches[0].title, "Pride and Prejudice");
+        assert!(answer.matches[0].genres.is_empty());
     }
 
     async fn serve(app: Router) -> String {
