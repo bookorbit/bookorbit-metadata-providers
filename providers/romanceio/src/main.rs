@@ -12,9 +12,9 @@ use axum::routing::get;
 use axum::{Json, Router};
 use serde_json::json;
 
-use romanceio::{Query, RomanceIo, Source, SourceError};
+use romanceio::{Query, Resolver, RomanceIo, Source, SourceError};
 
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 const DEFAULT_LIMIT: usize = 5;
 const MAX_LIMIT: usize = 10;
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(25);
@@ -46,7 +46,20 @@ async fn main() {
     let auth_token = std::env::var("AUTH_TOKEN")
         .ok()
         .filter(|token| !token.is_empty());
-    let source = RomanceIo::new(&site, &user_agent, 1, Duration::from_millis(1000));
+    let resolver = std::env::var("FLARESOLVERR_URL")
+        .ok()
+        .filter(|url| !url.trim().is_empty())
+        .map(|url| {
+            Resolver::new(
+                url.trim(),
+                env("FLARESOLVERR_SESSION", "bookorbit-romanceio"),
+            )
+            .expect("invalid resolver configuration")
+        });
+    if resolver.is_some() {
+        eprintln!("[provider] [start] optional FlareSolverr transport enabled");
+    }
+    let source = RomanceIo::new(&site, &user_agent, 1, Duration::from_millis(1000), resolver);
     let app = routes(source, auth_token);
 
     let port_number = port.parse::<u16>().expect("PORT must be a port number");

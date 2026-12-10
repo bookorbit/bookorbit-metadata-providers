@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::future::Future;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
@@ -16,6 +17,45 @@ pub const SITE: &str = "https://www.romance.io";
 const MAX_BODY_BYTES: usize = 4 << 20;
 const MAX_GENRES: usize = 50;
 const DEFAULT_RETRY_AFTER_SECONDS: u64 = 60;
+// Keep the browser request within BookOrbit's 30-second maximum provider timeout.
+const RESOLVER_TIMEOUT_MS: u64 = 12_000;
+const RESOLVER_SEARCH_BUDGET: Duration = Duration::from_secs(23);
+const MAX_RESOLVER_BODY_BYTES: usize = MAX_BODY_BYTES * 6 + 64 * 1024;
+
+#[derive(Clone)]
+pub struct Resolver {
+    endpoint: Url,
+    session: String,
+}
+
+impl Resolver {
+    pub fn new(base: &str, session: String) -> Result<Self, &'static str> {
+        let endpoint = Url::parse(&format!("{}/v1", base.trim_end_matches('/')))
+            .map_err(|_| "invalid FLARESOLVERR_URL")?;
+        if !matches!(endpoint.scheme(), "http" | "https")
+            || endpoint.host_str().is_none()
+            || endpoint.query().is_some()
+            || endpoint.fragment().is_some()
+            || !endpoint.username().is_empty()
+            || endpoint.password().is_some()
+        {
+            return Err("FLARESOLVERR_URL must be an HTTP(S) service URL without credentials");
+        }
+        Ok(Self { endpoint, session })
+    }
+}
+
+#[derive(Deserialize)]
+struct ResolverReply {
+    status: String,
+    solution: Option<ResolverSolution>,
+}
+
+#[derive(Deserialize)]
+struct ResolverSolution {
+    status: u16,
+    response: String,
+}
 
 static BOOK_ID: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[0-9a-fA-F]{24}$").expect("valid book id pattern"));
@@ -169,9 +209,15 @@ pub struct RomanceIo {
 }
 
 impl RomanceIo {
-    pub fn new(base: &str, user_agent: &str, concurrency: usize, interval: Duration) -> Self {
+    pub fn new(
+        base: &str,
+        user_agent: &str,
+        concurrency: usize,
+        interval: Duration,
+        resolver: Option<Resolver>,
+    ) -> Self {
         Self {
-            client: Client::new(base, user_agent, concurrency, interval),
+            client: Client::new(base, user_agent, concurrency, interval, resolver),
         }
     }
 
@@ -195,6 +241,12 @@ impl Source for RomanceIo {
             });
         }
 
+        let deadline = self
+            .client
+            .inner
+            .resolver
+            .as_ref()
+            .map(|_| tokio::time::Instant::now() + RESOLVER_SEARCH_BUDGET);
         let phrase = format!("{} {}", query.title, query.author)
             .trim()
             .to_string();
@@ -219,10 +271,23 @@ impl Source for RomanceIo {
             });
         }
 
-        let mut found: Vec<Option<BookMetadata>> = (0..hits.len()).map(|_| None).collect();
+        let mut found: Vec<Option<BookMetadata>> =
+            hits.iter().map(|hit| Some(map_search_hit(hit))).collect();
         let mut partial = false;
         let mut retry_after_seconds = None;
-        while let Some(joined) = tasks.join_next().await {
+        loop {
+            let joined = if let Some(deadline) = deadline {
+                match tokio::time::timeout_at(deadline, tasks.join_next()).await {
+                    Ok(joined) => joined,
+                    Err(_) => {
+                        partial = true;
+                        break;
+                    }
+                }
+            } else {
+                tasks.join_next().await
+            };
+            let Some(joined) = joined else { break };
             let (index, hit, result) =
                 joined.map_err(|error| SourceError::Failed(error.to_string()))?;
             match result {
@@ -234,6 +299,7 @@ impl Source for RomanceIo {
                 }
                 Err(SourceError::NotFound) => {
                     partial = true;
+                    found[index] = None;
                 }
                 Err(SourceError::Failed(_)) => {
                     partial = true;
@@ -274,6 +340,8 @@ struct Client {
 struct ClientInner {
     base: String,
     http: reqwest::Client,
+    resolver: Option<Resolver>,
+    resolver_active: AtomicBool,
     slots: Semaphore,
     interval: Duration,
     next: Mutex<Instant>,
@@ -281,7 +349,13 @@ struct ClientInner {
 }
 
 impl Client {
-    fn new(base: &str, user_agent: &str, concurrency: usize, interval: Duration) -> Self {
+    fn new(
+        base: &str,
+        user_agent: &str,
+        concurrency: usize,
+        interval: Duration,
+        resolver: Option<Resolver>,
+    ) -> Self {
         let http = reqwest::Client::builder()
             .timeout(Duration::from_secs(15))
             .redirect(reqwest::redirect::Policy::limited(3))
@@ -292,6 +366,8 @@ impl Client {
             inner: std::sync::Arc::new(ClientInner {
                 base: base.trim_end_matches('/').to_string(),
                 http,
+                resolver,
+                resolver_active: AtomicBool::new(false),
                 slots: Semaphore::new(concurrency),
                 interval,
                 next: Mutex::new(Instant::now()),
@@ -341,15 +417,36 @@ impl Client {
             url.query_pairs_mut().extend_pairs(query.iter().copied());
         }
         let failed = |error: reqwest::Error| SourceError::Failed(error.without_url().to_string());
-        let mut response = self
+        if self.inner.resolver_active.load(Ordering::Relaxed) {
+            if let Some(resolver) = &self.inner.resolver {
+                return self.resolve(resolver, &url, accept).await;
+            }
+        }
+        let response = self
             .inner
             .http
-            .get(url)
+            .get(url.clone())
             .header("Accept", accept)
             .header("Accept-Language", "en-US,en;q=0.9")
             .send()
             .await
             .map_err(failed)?;
+
+        if response.status().as_u16() == 403
+            && response
+                .headers()
+                .get("cf-mitigated")
+                .is_some_and(|value| value == "challenge")
+        {
+            if let Some(resolver) = &self.inner.resolver {
+                drop(response);
+                self.wait_for_start().await;
+                self.check_paused()?;
+                let body = self.resolve(resolver, &url, accept).await?;
+                self.inner.resolver_active.store(true, Ordering::Relaxed);
+                return Ok(body);
+            }
+        }
 
         match response.status().as_u16() {
             404 => return Err(SourceError::NotFound),
@@ -369,16 +466,62 @@ impl Client {
             status => return Err(SourceError::Failed(format!("romance.io answered {status}"))),
         }
 
-        let mut body = Vec::new();
-        while let Some(chunk) = response.chunk().await.map_err(failed)? {
-            if body.len() + chunk.len() > MAX_BODY_BYTES {
-                return Err(SourceError::Failed(format!(
-                    "response over {MAX_BODY_BYTES} bytes"
-                )));
-            }
-            body.extend_from_slice(&chunk);
+        bounded_body(response, MAX_BODY_BYTES).await
+    }
+
+    async fn resolve(
+        &self,
+        resolver: &Resolver,
+        url: &Url,
+        accept: &str,
+    ) -> Result<Vec<u8>, SourceError> {
+        let request = serde_json::json!({
+            "cmd": "request.get",
+            "url": url.as_str(),
+            "session": resolver.session,
+            "session_ttl_minutes": 15,
+            "maxTimeout": RESOLVER_TIMEOUT_MS,
+        });
+        let response = self
+            .inner
+            .http
+            .post(resolver.endpoint.clone())
+            .header("Content-Type", "application/json")
+            .body(request.to_string())
+            .send()
+            .await
+            .map_err(|error| {
+                SourceError::Failed(format!("resolver request failed: {}", error.without_url()))
+            })?;
+        if !response.status().is_success() {
+            return Err(SourceError::Failed(format!(
+                "resolver returned HTTP {}",
+                response.status()
+            )));
         }
-        Ok(body)
+        let bytes = bounded_body(response, MAX_RESOLVER_BODY_BYTES).await?;
+        let reply: ResolverReply = serde_json::from_slice(&bytes)
+            .map_err(|_| SourceError::Failed("invalid resolver response".into()))?;
+        let solution = reply
+            .solution
+            .filter(|_| reply.status == "ok")
+            .ok_or_else(|| SourceError::Failed("resolver did not complete the request".into()))?;
+        match solution.status {
+            404 => return Err(SourceError::NotFound),
+            429 => {
+                self.pause(Duration::from_secs(DEFAULT_RETRY_AFTER_SECONDS));
+                return Err(SourceError::RateLimited {
+                    retry_after_seconds: DEFAULT_RETRY_AFTER_SECONDS,
+                });
+            }
+            200..=299 => {}
+            status => {
+                return Err(SourceError::Failed(format!(
+                    "resolver reported upstream HTTP {status}"
+                )))
+            }
+        }
+        resolver_body(solution.response, accept)
     }
 
     async fn acquire(&self) -> Result<SemaphorePermit<'_>, SourceError> {
@@ -389,6 +532,12 @@ impl Client {
             .acquire()
             .await
             .map_err(|error| SourceError::Failed(error.to_string()))?;
+        self.wait_for_start().await;
+        self.check_paused()?;
+        Ok(permit)
+    }
+
+    async fn wait_for_start(&self) {
         let start = {
             let mut next = self.inner.next.lock().expect("limiter lock poisoned");
             let start = (*next).max(Instant::now());
@@ -396,8 +545,6 @@ impl Client {
             start
         };
         tokio::time::sleep_until(tokio::time::Instant::from_std(start)).await;
-        self.check_paused()?;
-        Ok(permit)
     }
 
     fn pause(&self, duration: Duration) {
@@ -417,6 +564,49 @@ impl Client {
             _ => Ok(()),
         }
     }
+}
+
+async fn bounded_body(
+    mut response: reqwest::Response,
+    limit: usize,
+) -> Result<Vec<u8>, SourceError> {
+    let mut body = Vec::new();
+    while let Some(chunk) = response
+        .chunk()
+        .await
+        .map_err(|error| SourceError::Failed(error.without_url().to_string()))?
+    {
+        if body.len() + chunk.len() > limit {
+            return Err(SourceError::Failed(format!("response over {limit} bytes")));
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(body)
+}
+
+fn resolver_body(response: String, accept: &str) -> Result<Vec<u8>, SourceError> {
+    if response.len() > MAX_BODY_BYTES {
+        return Err(SourceError::Failed("resolver body exceeds limit".into()));
+    }
+    if accept == "application/json" {
+        // Chromium renders JSON navigations in a pre element; extract the decoded text.
+        let body = if response.trim_start().starts_with('{') {
+            response
+        } else {
+            let html = Html::parse_document(&response);
+            html.select(&Selector::parse("pre").expect("valid selector"))
+                .next()
+                .map(|pre| pre.text().collect::<String>())
+                .ok_or_else(|| SourceError::Failed("resolver did not return search JSON".into()))?
+        };
+        return Ok(body.into_bytes());
+    }
+    if response.contains("<title>Just a moment...</title>") || response.contains("cf-chl-") {
+        return Err(SourceError::Failed(
+            "resolver returned a challenge page".into(),
+        ));
+    }
+    Ok(response.into_bytes())
 }
 
 fn retry_after(headers: &reqwest::header::HeaderMap) -> u64 {
@@ -858,7 +1048,7 @@ mod tests {
                 get(|| async { ([("content-type", "text/html")], BOOK_HTML) }),
             );
         let site = serve(app).await;
-        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO);
+        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO, None);
         let answer = source
             .search(&Query {
                 title: "Pride and Prejudice".into(),
@@ -887,7 +1077,7 @@ mod tests {
             }),
         );
         let site = serve(app).await;
-        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO);
+        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO, None);
         let result = source
             .search(&Query {
                 title: "Pride and Prejudice".into(),
@@ -904,6 +1094,81 @@ mod tests {
         ));
     }
 
+    #[tokio::test]
+    async fn cloudflare_challenge_uses_resolver_for_search_and_detail() {
+        use axum::extract::Json;
+        use axum::routing::post;
+
+        let upstream = Router::new()
+            .fallback(|| async { (StatusCode::FORBIDDEN, [("cf-mitigated", "challenge")], "") });
+        let site = serve(upstream).await;
+        let resolver_site = serve(Router::new().route(
+            "/v1",
+            post(|Json(request): Json<Value>| async move {
+                assert_eq!(request["cmd"], "request.get");
+                assert_eq!(request["session"], "test-romanceio");
+                let url = request["url"].as_str().unwrap();
+                let response = if url.contains("/json/search_books") {
+                    format!("<html><body><pre>{}</pre></body></html>", SEARCH_JSON)
+                } else {
+                    assert!(url.contains("/books/"));
+                    BOOK_HTML.to_owned()
+                };
+                Json(serde_json::json!({
+                    "status": "ok",
+                    "solution": {"status": 200, "response": response}
+                }))
+            }),
+        ))
+        .await;
+        let resolver = Resolver::new(&resolver_site, "test-romanceio".into()).unwrap();
+        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO, Some(resolver));
+        let result = source
+            .search(&Query {
+                title: "Pride and Prejudice".into(),
+                limit: 1,
+                ..Query::default()
+            })
+            .await
+            .unwrap();
+        assert!(!result.partial);
+        assert_eq!(
+            result.matches[0].genres[0],
+            "Spice: 1/5 - Glimpses and kisses"
+        );
+        assert!(source.client.inner.resolver_active.load(Ordering::Relaxed));
+    }
+
+    #[tokio::test]
+    async fn ordinary_forbidden_response_does_not_use_resolver() {
+        let site = serve(Router::new().fallback(|| async { StatusCode::FORBIDDEN })).await;
+        let resolver = Resolver::new("http://127.0.0.1:9", "test".into()).unwrap();
+        let source = RomanceIo::new(&site, "test", 1, Duration::ZERO, Some(resolver));
+        let result = source.client.search("test").await;
+        assert!(
+            matches!(result, Err(SourceError::Failed(message)) if message.contains("romance.io denied"))
+        );
+        assert!(!source.client.inner.resolver_active.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn resolver_rejects_challenge_documents_and_accepts_raw_json() {
+        assert!(resolver_body(
+            "<html><title>Just a moment...</title></html>".into(),
+            "text/html"
+        )
+        .is_err());
+        assert!(resolver_body(
+            "<html><title>Just a moment...</title></html>".into(),
+            "application/json"
+        )
+        .is_err());
+        assert_eq!(
+            resolver_body(SEARCH_JSON.into(), "application/json").unwrap(),
+            SEARCH_JSON.as_bytes()
+        );
+    }
+
     async fn serve(app: Router) -> String {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let address = listener.local_addr().unwrap();
@@ -913,7 +1178,13 @@ mod tests {
 
     #[tokio::test]
     async fn limiter_spaces_request_starts_and_pause_is_honored() {
-        let client = Client::new("http://127.0.0.1:9", "test", 2, Duration::from_millis(50));
+        let client = Client::new(
+            "http://127.0.0.1:9",
+            "test",
+            2,
+            Duration::from_millis(50),
+            None,
+        );
         let started = Instant::now();
         for _ in 0..3 {
             drop(client.acquire().await.unwrap());
