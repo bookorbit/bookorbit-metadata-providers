@@ -20,10 +20,10 @@
       "key": "bnf",
       "name": "BnF",
       "summary": "French books from the Bibliothèque nationale de France catalogue: titles, authors, publishers, dates, ISBN lookups, page counts, summaries, subjects, series and covers.",
-      "image": "ghcr.io/wabiiz/bookorbit-bnf-provider",
-      "version": "0.1.0",
+      "image": "ghcr.io/bookorbit/bnf-provider",
+      "version": "0.1.1",
       "port": 8080,
-      "docsUrl": "https://github.com/WaBiiZ/bookorbit-bnf-provider",
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/bnf",
       "homepage": "https://catalogue.bnf.fr",
       "color": "#00548c",
       "mediaTypes": [
@@ -103,6 +103,23 @@
       ],
       "languages": [
         "en"
+      ]
+    },
+    {
+      "key": "kakao",
+      "name": "Kakao",
+      "summary": "Korean books from Kakao: titles, covers, authors, publishers, descriptions, publication dates and ISBNs. Daum Search API closes to new use on 2027-01-02 and shuts down on 2027-04-02 (KST).",
+      "image": "ghcr.io/bookorbit/kakao-provider",
+      "version": "0.1.1",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/kakao",
+      "homepage": "https://developers.kakao.com",
+      "color": "#fee500",
+      "mediaTypes": [
+        "book"
+      ],
+      "languages": [
+        "ko"
       ]
     },
     {
@@ -225,6 +242,24 @@
       ],
       "languages": [
         "ru"
+      ]
+    },
+    {
+      "key": "yes24",
+      "name": "YES24",
+      "summary": "Korean books and comics from YES24: titles, covers, authors, publishers, descriptions, series, genres, pages, publication dates, ratings and ISBNs.",
+      "image": "ghcr.io/bookorbit/yes24-provider",
+      "version": "0.1.1",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/yes24",
+      "homepage": "https://www.yes24.com",
+      "color": "#0080ff",
+      "mediaTypes": [
+        "book",
+        "comic"
+      ],
+      "languages": [
+        "ko"
       ]
     }
   ]

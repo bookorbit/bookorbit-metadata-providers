@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/" xmlns="https://catalogue.bnf.fr/namespaces/InterXMarc" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <srw:version>1.2</srw:version>
+  <srw:numberOfRecords>0</srw:numberOfRecords>
+  <srw:diagnostics>
+    <sd:diagnostic xmlns:sd="http://www.loc.gov/zing/srw/diagnostic/">
+      <sd:uri>info:srw/diagnostic/1/16</sd:uri>
+      <sd:details>bib.invalidreviewindex</sd:details>
+      <sd:message>Index non supporté</sd:message>
+    </sd:diagnostic>
+  </srw:diagnostics>
+</srw:searchRetrieveResponse>

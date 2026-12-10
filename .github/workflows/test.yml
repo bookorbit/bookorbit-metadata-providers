@@ -86,3 +86,15 @@ jobs:
             jq -e --arg key "$key" 'any(.providers[]; .key == $key)' directory.json > /dev/null \
               || { echo "::error::providers/$key is missing from directory.json"; exit 1; }
           done
+
+  bnf:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: providers/bnf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

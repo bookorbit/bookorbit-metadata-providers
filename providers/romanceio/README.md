@@ -17,12 +17,13 @@ services:
 ```
 
 Add an external metadata provider in BookOrbit with the address `http://romanceio:8080`.
+Enable **Allow private address** when BookOrbit reaches the provider on a shared Docker network.
 
 Every request is read-only. A search sends the title and author to Romance.io, then reads up to five
 book pages by default to collect topics and spice data. Calls are serialized and start at least one
-second apart. Romance.io may place direct requests behind a Cloudflare challenge. This provider does
-not bypass challenges or store browser cookies; it returns an upstream failure so BookOrbit can use
-its cache instead of treating the failure as an empty search.
+second apart. A Cloudflare challenge on the initial search or a book lookup returns HTTP 502 so
+BookOrbit can use its cache. A challenge while fetching search details yields a partial search.
+Romance.io rate limits return HTTP 429 with `Retry-After`.
 
 ## Settings
 

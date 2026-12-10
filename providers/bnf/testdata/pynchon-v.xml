@@ -1,0 +1,15 @@
+<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/">
+<srw:numberOfRecords>1</srw:numberOfRecords>
+<srw:records>
+<srw:record>
+<srw:recordData>
+<mxc:record xmlns:mxc="info:lc/xmlns/marcxchange-v2" format="UNIMARC" id="ark:/12148/cb48849780c" type="Bibliographic">
+<mxc:leader>     nam  22        450 </mxc:leader>
+<mxc:datafield tag="200" ind1="1" ind2=" ">
+<mxc:subfield code="a">V.</mxc:subfield>
+</mxc:datafield>
+</mxc:record>
+</srw:recordData>
+</srw:record>
+</srw:records>
+</srw:searchRetrieveResponse>
