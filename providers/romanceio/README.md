@@ -31,6 +31,17 @@ FlareSolverr service can be configured as a browser transport. The provider init
 HTTP; only an explicit Cloudflare challenge enables the configured browser transport. Ordinary
 403 responses are not retried through it. It does not guarantee that a challenge can be completed.
 
+#### Docker Compose example
+
+This example runs both services alongside an existing BookOrbit installation. Create a shared
+Docker network once:
+
+```bash
+docker network create bookorbit-providers
+```
+
+Save the following as `compose.yaml` in a separate provider directory:
+
 ```yaml
 services:
   romanceio:
@@ -38,13 +49,53 @@ services:
     restart: unless-stopped
     environment:
       FLARESOLVERR_URL: http://flaresolverr:8191
+      FLARESOLVERR_SESSION: bookorbit-romanceio
+    networks:
+      - bookorbit-providers
+      - romanceio-resolver
+
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
     restart: unless-stopped
+    environment:
+      LOG_LEVEL: info
+    networks:
+      - romanceio-resolver
+
+networks:
+  bookorbit-providers:
+    external: true
+  romanceio-resolver:
+    driver: bridge
 ```
 
-Keep the resolver on a private Docker network. In BookOrbit, set the external provider timeout to
-30 seconds (the current maximum). The provider retains its 25-second overall request timeout;
+In your existing BookOrbit Compose file, add `bookorbit-providers` to the BookOrbit application's
+`networks` list, preserving every existing network (including `default` if previously implicit).
+Also add this entry to its top-level `networks` section:
+
+```yaml
+networks:
+  bookorbit-providers:
+    external: true
+```
+
+Alternatively, reuse an existing shared Docker network by replacing `bookorbit-providers` with
+its name in the provider Compose file. The database does not need to join the provider network.
+Apply the BookOrbit Compose changes with `docker compose up -d` from its project directory, then
+run `docker compose up -d` from the provider directory.
+
+In BookOrbit, add or edit the Romance.io external metadata provider:
+
+- Provider URL: `http://romanceio:8080`
+- Timeout: **30 seconds** (the current maximum)
+- Authorization: leave empty unless `AUTH_TOKEN` is configured on the provider.
+
+Docker DNS resolves the service names across the shared networks. BookOrbit contacts Romance.io's
+provider, which contacts FlareSolverr at `http://flaresolverr:8191` when needed. The resolver is
+reachable only on its dedicated network, which retains outbound internet access; neither service
+needs published host ports.
+
+The initial browser request may exceed BookOrbit's default 10-second timeout. The provider retains its 25-second overall request timeout;
 browser searches stop fetching detail pages after 23 seconds and return partial metadata when
 necessary. FlareSolverr does not reliably expose upstream HTTP status codes, so the direct
 transport's HTTP 429 handling cannot be guaranteed on the browser path. Browser sessions are
