@@ -13,8 +13,8 @@ const SEARCH_KEY: &str = "search-vhfh3tijxttuxhjjmzgajcd4";
 
 pub struct Config {
     pub auth_token: Option<String>,
-    /// Leave 18+ (rated M) books out of search answers.
-    pub exclude_mature: bool,
+    /// Leave 18+ (rated M) books out: searches skip them and a lookup answers `404`.
+    pub exclude_adult: bool,
 }
 
 #[tokio::main]
@@ -37,9 +37,9 @@ async fn main() {
         auth_token: std::env::var("AUTH_TOKEN")
             .ok()
             .filter(|token| !token.is_empty()),
-        exclude_mature: matches!(
-            env("EXCLUDE_MATURE", "false").to_lowercase().as_str(),
-            "1" | "true" | "yes"
+        exclude_adult: matches!(
+            env("EXCLUDE_ADULT", "false").to_lowercase().as_str(),
+            "1" | "true" | "yes" | "on"
         ),
     };
     // Yen Press publishes no rate limit. Two requests in flight, half a second apart, is less

@@ -89,9 +89,9 @@ pub struct Page {
     pub imprint: String,
 }
 
-/// What Yen Press's age rating calls its 18+ books, given to such records as a genre so a user can
-/// tell them apart.
-pub const MATURE_GENRE: &str = "Mature";
+/// The genre given to a book Yen Press rates "18+ M (Mature)", so a user can tell it apart, as the
+/// other BookOrbit providers mark their adult works.
+pub const ADULT_GENRE: &str = "Adult";
 
 pub const PUBLISHER: &str = "Yen Press";
 
@@ -500,7 +500,7 @@ pub fn parse_page(html: &str) -> Option<Page> {
 }
 
 /// Rated M: Yen Press's 18+ books.
-pub fn is_mature(page: &Page) -> bool {
+pub fn is_adult(page: &Page) -> bool {
     let rating = page.age_rating.to_lowercase();
     rating.contains("18+") || rating.contains("mature")
 }
@@ -559,8 +559,8 @@ pub fn map_page(page: &Page, id: &str, site: &str) -> BookMetadata {
         authors = credited(page, &[Credit::Artist]);
     }
     let mut genres = page.genres.clone();
-    if is_mature(page) && !genres.iter().any(|g| g == MATURE_GENRE) {
-        genres.push(MATURE_GENRE.to_string());
+    if is_adult(page) && !genres.iter().any(|g| g == ADULT_GENRE) {
+        genres.push(ADULT_GENRE.to_string());
     }
     let series = if page.series.is_empty() {
         parts.series.clone()
@@ -920,7 +920,7 @@ mod tests {
         );
         // Yen Press rates the manga 18+.
         assert_eq!(page.age_rating, "18+ M (Mature)");
-        assert!(book.genres.contains(&MATURE_GENRE.to_string()));
+        assert!(book.genres.contains(&ADULT_GENRE.to_string()));
     }
 
     #[test]
@@ -963,12 +963,12 @@ mod tests {
     #[test]
     fn reads_a_manhwa_page_without_letterers() {
         let page = page("title-9781975319434-solo-leveling-vol-1-comic.html");
-        assert!(!is_mature(&page));
+        assert!(!is_adult(&page));
         let book = map_page(&page, "9781975319434-solo-leveling-vol-1-comic", SITE);
         assert_eq!(book.media_type, "comic");
         assert_eq!(book.authors, ["Chugong", "DUBU(REDICE STUDIO)"]);
         assert_eq!(book.publisher, "Ize Press");
-        assert!(!book.genres.contains(&MATURE_GENRE.to_string()));
+        assert!(!book.genres.contains(&ADULT_GENRE.to_string()));
     }
 
     #[test]

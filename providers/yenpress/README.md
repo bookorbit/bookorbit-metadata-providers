@@ -29,7 +29,7 @@ has the steps. To build it yourself: `docker build -t yenpress-provider .`, or w
 |---|---|---|
 | `PORT` | `8080` | |
 | `AUTH_TOKEN` | unset | When set, `/search` and `/book/{id}` require this exact `Authorization` header |
-| `EXCLUDE_MATURE` | `false` | `true` leaves books Yen Press rates 18+ out of search answers. A lookup by id still answers them |
+| `EXCLUDE_ADULT` | `false` | `true` leaves books Yen Press rates 18+ out: search skips them and a lookup answers `404` |
 | `YENPRESS_URL` | `https://yenpress.com` | The site: title pages, and the search page the search key is read from |
 | `YENPRESS_SEARCH_API` | `https://enterprise-search.yenpress.com` | The site's search engine |
 | `YENPRESS_SEARCH_ENGINE` | `yenpress` | |
@@ -58,10 +58,12 @@ nothing.
 | `GET /search?query=&author=&isbn=&mediaType=&limit=` | `limit` defaults to 5, at most 10 |
 | `GET /book/{id}` | A Yen Press title id: the ISBN and slug of its page, such as `9780759531079-spice-and-wolf-vol-3-light-novel` |
 
-Status codes: `400` no query, `401` bad token, `404` unknown id, `429` with `Retry-After` when Yen
-Press throttles or the queue is long, `502` when Yen Press fails. When the search worked but a title
-page then failed, the records not read yet are answered from the search alone (title, ISBN, cover,
-series) and the answer carries `"partial": true`.
+Status codes: `400` no query, `401` bad token, `404` unknown id (or an 18+ one with
+`EXCLUDE_ADULT`), `429` with `Retry-After` when Yen Press throttles or the queue is long, `502` when
+Yen Press fails. When the search worked but a title page then failed, the records not read yet are
+answered from the search alone (title, ISBN, cover, series) and the answer carries
+`"partial": true`. With `EXCLUDE_ADULT` those records are left out instead, since only the title
+page gives the age rating.
 
 ## Mapping
 
@@ -97,7 +99,7 @@ series) and the answer carries `"partial": true`.
   Edition Comic)"), which come after the English ones.
 - **Date** is the edition's release date; **pages** its page count.
 - **Genres** are the page's genre labels. A book Yen Press rates "18+ M (Mature)" also gets the
-  genre `Mature`, so a user can tell; `EXCLUDE_MATURE=true` leaves such books out of searches.
+  genre `Adult`, so a user can tell; `EXCLUDE_ADULT=true` leaves such books out.
 - **Cover** is the 408 by 612 pixel image the title page shows, from Yen Press's image server,
   which serves it to anyone without cookies or a referer. Larger sizes need a signature only the
   site can make, so there is no larger cover.

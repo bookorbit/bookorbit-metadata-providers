@@ -11,7 +11,7 @@ use serde::Serialize;
 use serde_json::json;
 
 use crate::mapping::{
-    author_matches, is_mature, isbn13, map_hit, map_page, rank_hits, split_volume, valid_id,
+    author_matches, is_adult, isbn13, map_hit, map_page, rank_hits, split_volume, valid_id,
     BookMetadata, Hit, MAX_ID_LENGTH,
 };
 use crate::yenpress::{Client, UpstreamError};
@@ -173,7 +173,8 @@ fn kinds_for(media: &str) -> &'static [&'static str] {
 
 /// Reads the title pages of the best hits. When Yen Press stops answering part way, the hits not
 /// read yet are answered from the search alone and the answer is marked partial; when it fails
-/// before anything was read, the failure is the answer.
+/// before anything was read, the failure is the answer. With `EXCLUDE_ADULT` a hit not read is left
+/// out, since only its title page tells whether it is rated 18+.
 async fn read_pages(
     state: &AppState,
     asked: &Asked<'_>,
@@ -188,12 +189,14 @@ async fn read_pages(
         }
         let Some(id) = hit.id() else { continue };
         if failure.is_some() {
-            matches.extend(map_hit(hit, site));
+            if !state.cfg.exclude_adult {
+                matches.extend(map_hit(hit, site));
+            }
             continue;
         }
         match state.yen.page(id).await {
             Ok(page) => {
-                if state.cfg.exclude_mature && is_mature(&page) {
+                if state.cfg.exclude_adult && is_adult(&page) {
                     continue;
                 }
                 let book = map_page(&page, id, site);
@@ -213,7 +216,9 @@ async fn read_pages(
                     return Err(err);
                 }
                 failure = Some(err);
-                matches.extend(map_hit(hit, site));
+                if !state.cfg.exclude_adult {
+                    matches.extend(map_hit(hit, site));
+                }
             }
         }
     }
@@ -241,6 +246,9 @@ async fn lookup(
         .await
         .unwrap_or_else(|_| Err(UpstreamError::Failed("timed out".into())));
     match result {
+        Ok(page) if state.cfg.exclude_adult && is_adult(&page) => {
+            error(StatusCode::NOT_FOUND, "Not found")
+        }
         Ok(page) => Json(map_page(&page, &id, state.yen.site())).into_response(),
         Err(err) => upstream_error("lookup", err),
     }
@@ -401,7 +409,7 @@ mod tests {
 
     struct Setup {
         auth_token: Option<&'static str>,
-        exclude_mature: bool,
+        exclude_adult: bool,
         key: &'static str,
     }
 
@@ -409,7 +417,7 @@ mod tests {
         fn default() -> Self {
             Self {
                 auth_token: None,
-                exclude_mature: false,
+                exclude_adult: false,
                 key: KEY,
             }
         }
@@ -420,7 +428,7 @@ mod tests {
         let base = fake_yen(upstream.clone()).await;
         let cfg = Config {
             auth_token: setup.auth_token.map(str::to_string),
-            exclude_mature: setup.exclude_mature,
+            exclude_adult: setup.exclude_adult,
         };
         let client = Client::new(
             &base,
@@ -601,7 +609,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn mature_books_are_marked_and_can_be_left_out() {
+    async fn adult_books_are_marked_and_can_be_left_out() {
         let (base, _) = provider(Setup::default()).await;
         let search = format!("{base}/search?query=Spice+and+Wolf+Vol.+3");
         let (_, body, _) = get_json(&search, None).await;
@@ -609,14 +617,14 @@ mod tests {
         assert!(body["matches"][0]["genres"]
             .as_array()
             .unwrap()
-            .contains(&json!("Mature")));
+            .contains(&json!("Adult")));
         assert!(!body["matches"][1]["genres"]
             .as_array()
             .unwrap()
-            .contains(&json!("Mature")));
+            .contains(&json!("Adult")));
 
         let (base, _) = provider(Setup {
-            exclude_mature: true,
+            exclude_adult: true,
             ..Setup::default()
         })
         .await;
@@ -626,13 +634,34 @@ mod tests {
             ids(&body),
             ["9780759531079-spice-and-wolf-vol-3-light-novel"]
         );
-        // A lookup still answers it.
+        // A lookup of the 18+ manga is not found; the Teen novel still answers.
         let (code, _, _) = get_json(
             &format!("{base}/book/9780316102346-spice-and-wolf-vol-3-manga"),
             None,
         )
         .await;
+        assert_eq!(code, 404);
+        let (code, _, _) = get_json(
+            &format!("{base}/book/9780759531079-spice-and-wolf-vol-3-light-novel"),
+            None,
+        )
+        .await;
         assert_eq!(code, 200);
+    }
+
+    #[tokio::test]
+    async fn unread_hits_are_left_out_when_adult_books_are() {
+        let (base, upstream) = provider(Setup {
+            exclude_adult: true,
+            ..Setup::default()
+        })
+        .await;
+        upstream.page_status.store(500, Ordering::SeqCst);
+        let (code, body, _) =
+            get_json(&format!("{base}/search?query=Spice+and+Wolf+Vol.+3"), None).await;
+        // Without its title page a hit's rating is unknown, so none is answered.
+        assert_eq!((code, &body["partial"]), (200, &json!(true)));
+        assert!(ids(&body).is_empty());
     }
 
     #[tokio::test]
