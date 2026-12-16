@@ -19,6 +19,7 @@ release.
 | [Libris](providers/libris) | Swedish books from [Libris](https://libris.kb.se), the National Library of Sweden's catalogue | `ghcr.io/bookorbit/libris-provider` |
 | [LubimyCzytac](providers/lubimyczytac) | Polish books from [lubimyczytac.pl](https://lubimyczytac.pl): titles, authors, series, genres | `ghcr.io/bookorbit/lubimyczytac-provider` |
 | [MangaBaka](providers/mangabaka) | Manga, manhwa, manhua and light novels from [mangabaka.org](https://mangabaka.org), with the volume number taken from the file's title | `ghcr.io/bookorbit/mangabaka-provider` |
+| [nhentai](providers/nhentai) | Doujinshi and hentai manga from [nhentai](https://nhentai.net)'s official API: artists, circles, parodies, characters, tags, languages and covers. Adult content only | `ghcr.io/bookorbit/nhentai-provider` |
 | [Romance.io](providers/romanceio) | Romance books from [Romance.io](https://www.romance.io): community topics, ratings and steam/spice levels | `ghcr.io/bookorbit/romanceio-provider` |
 | [Soundbooth Theater](providers/soundbooththeater) | English audiobooks from [Soundbooth Theater](https://soundbooththeater.com): narrators, series, descriptions and runtimes | `ghcr.io/bookorbit/soundbooththeater-provider` |
 | [Yandex Books](providers/yandexbooks) | Russian books, audiobooks and comics from [Yandex Books](https://books.yandex.ru): descriptions, publishers, series, genres, narrators and running times. No ISBNs, which the site does not show | `ghcr.io/bookorbit/yandexbooks-provider` |

@@ -194,6 +194,21 @@
       ]
     },
     {
+      "key": "nhentai",
+      "name": "nhentai",
+      "summary": "Doujinshi and hentai manga from nhentai's official API: artists, circles, parodies, characters, tags, languages, page counts and covers. Adult content only.",
+      "image": "ghcr.io/bookorbit/nhentai-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/nhentai",
+      "homepage": "https://nhentai.net",
+      "color": "#ed2553",
+      "mediaTypes": [
+        "comic"
+      ],
+      "languages": []
+    },
+    {
       "key": "romanceio",
       "name": "Romance.io",
       "summary": "Romance books from Romance.io: community topics, ratings and steam/spice levels.",
