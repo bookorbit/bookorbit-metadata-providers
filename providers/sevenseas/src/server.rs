@@ -145,11 +145,11 @@ async fn by_isbn(state: &AppState, isbn: &str) -> Result<Vec<BookMetadata>, Upst
         if book.isbn13 != isbn {
             continue;
         }
-        if book.labels.adult && !state.cfg.include_adult {
+        if book.labels.adult && state.cfg.exclude_adult {
             return Ok(Vec::new());
         }
         let series = series_of(state, &book.series_slug).await?;
-        if series.as_ref().is_some_and(|s| s.labels.adult) && !state.cfg.include_adult {
+        if series.as_ref().is_some_and(|s| s.labels.adult) && state.cfg.exclude_adult {
             return Ok(Vec::new());
         }
         return Ok(vec![book_record(&book, series.as_ref())]);
@@ -197,7 +197,7 @@ async fn by_title(state: &AppState, req: &Request<'_>) -> Result<Vec<BookMetadat
             Err(UpstreamError::NotFound) => continue,
             Err(err) => return Err(err),
         };
-        if series.labels.adult && !state.cfg.include_adult {
+        if series.labels.adult && state.cfg.exclude_adult {
             continue;
         }
         let found = if volume.is_empty() {
@@ -271,7 +271,7 @@ async fn one_book(
         }
     };
     let adult = book.labels.adult || series.is_some_and(|s| s.labels.adult);
-    if adult && !state.cfg.include_adult {
+    if adult && state.cfg.exclude_adult {
         return Ok(Vec::new());
     }
     Ok(vec![book_record(&book, series)])
@@ -514,13 +514,13 @@ mod tests {
 
     async fn provider_with(
         auth_token: Option<&str>,
-        include_adult: bool,
+        exclude_adult: bool,
     ) -> (String, Arc<AtomicU16>) {
         let status = Arc::new(AtomicU16::new(0));
         let upstream = fake_site(status.clone()).await;
         let cfg = Config {
             auth_token: auth_token.map(str::to_string),
-            include_adult,
+            exclude_adult,
             max_concurrency: 1,
             min_interval: Duration::from_millis(500),
         };
@@ -529,7 +529,7 @@ mod tests {
     }
 
     async fn provider(auth_token: Option<&str>) -> (String, Arc<AtomicU16>) {
-        provider_with(auth_token, true).await
+        provider_with(auth_token, false).await
     }
 
     async fn get_json(url: &str, auth: Option<&str>) -> (u16, serde_json::Value, HeaderMap) {
@@ -685,7 +685,7 @@ mod tests {
         .await;
         assert_eq!(body["tags"], json!(["Ghost Ship", "Mature"]));
 
-        let (base, _) = provider_with(None, false).await;
+        let (base, _) = provider_with(None, true).await;
         let (code, body, _) = get_json(
             &format!("{base}/search?query=Manga+Diary+of+a+Male+Porn+Star"),
             None,

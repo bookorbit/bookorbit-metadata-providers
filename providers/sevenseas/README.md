@@ -30,7 +30,7 @@ has the steps. To build it yourself: `docker build -t sevenseas-provider .`, or 
 | `PORT` | `8080` | |
 | `AUTH_TOKEN` | unset | When set, `/search` and `/book/{id}` require this exact `Authorization` header |
 | `SEVENSEAS_SITE` | `https://sevenseasentertainment.com` | The site, for its pages, its search and its WordPress REST API |
-| `INCLUDE_ADULT` | `true` | `false` leaves out Ghost Ship (18+) books: search skips them and a lookup answers `404` |
+| `EXCLUDE_ADULT` | `false` | `true` leaves out Ghost Ship (18+) books: search skips them and a lookup answers `404` |
 | `MAX_CONCURRENCY` | `1` | Requests to the site in flight at once |
 | `MIN_INTERVAL_MS` | `500` | Gap between the starts of two requests to the site |
 | `USER_AGENT` | `bookorbit-sevenseas-provider/0.1.0` | |
@@ -52,8 +52,9 @@ book page and its series page, for the genres.
 | `GET /search?query=&author=&isbn=&mediaType=&limit=` | `limit` defaults to 5, at most 20. An ISBN may come in `isbn` or as the query |
 | `GET /book/{id}` | A book's slug, which is its page: `berserk-of-gluttony-manga-vol-2` |
 
-Status codes: `400` no query, `401` bad token, `404` unknown id, `429` with `Retry-After` when the
-site throttles or the queue is long, `502` when the site fails.
+Status codes: `400` no query, `401` bad token, `404` unknown id (or a Ghost Ship one with
+`EXCLUDE_ADULT`), `429` with `Retry-After` when the site throttles or the queue is long, `502` when
+the site fails.
 
 ## Mapping
 
@@ -93,7 +94,7 @@ site throttles or the queue is long, `502` when the site fails.
   "Digital Exclusive"). **Tags** carry the imprint (Ghost Ship, Steamship, Airship, …) and the age
   rating as the site shows it ("Teen (13+)", "Older Teen (17+)", "Mature").
 - **Adult:** a Ghost Ship book gets the genre `Adult` and the tag `Ghost Ship`. Set
-  `INCLUDE_ADULT=false` to leave them out.
+  `EXCLUDE_ADULT=true` to leave them out.
 - **Publisher** is "Seven Seas Entertainment", **language** `en`.
 - **Cover** is the full-size front cover from the site, which serves it to anyone, without cookies
   or a referer.

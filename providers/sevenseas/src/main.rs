@@ -9,8 +9,8 @@ pub const VERSION: &str = "0.1.0";
 
 pub struct Config {
     pub auth_token: Option<String>,
-    /// Ghost Ship, Seven Seas' 18+ imprint, is offered unless this is turned off.
-    pub include_adult: bool,
+    /// Leaves out Ghost Ship, Seven Seas' 18+ imprint: search skips it, a lookup is not found.
+    pub exclude_adult: bool,
     pub max_concurrency: usize,
     pub min_interval: Duration,
 }
@@ -29,17 +29,17 @@ async fn main() {
         auth_token: std::env::var("AUTH_TOKEN")
             .ok()
             .filter(|token| !token.is_empty()),
-        include_adult: !matches!(
-            env("INCLUDE_ADULT", "true").to_ascii_lowercase().as_str(),
-            "false" | "0" | "no" | "off"
+        exclude_adult: matches!(
+            env("EXCLUDE_ADULT", "false").to_ascii_lowercase().as_str(),
+            "1" | "true" | "yes" | "on"
         ),
         max_concurrency: env("MAX_CONCURRENCY", "1").parse().unwrap_or(1).max(1),
         min_interval: Duration::from_millis(env("MIN_INTERVAL_MS", "500").parse().unwrap_or(500)),
     };
     let client = sevenseas::Client::new(&site, &user_agent, cfg.max_concurrency, cfg.min_interval);
     eprintln!(
-        "[provider] [start] port={port} site={site} include_adult={} version={VERSION} - listening",
-        cfg.include_adult
+        "[provider] [start] port={port} site={site} exclude_adult={} version={VERSION} - listening",
+        cfg.exclude_adult
     );
     let app = server::routes(Arc::new(cfg), Arc::new(client));
 
