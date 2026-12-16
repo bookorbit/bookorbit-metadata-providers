@@ -245,6 +245,25 @@
       ]
     },
     {
+      "key": "yenpress",
+      "name": "Yen Press",
+      "summary": "Manga, manhwa, light novels and audiobooks published in English by Yen Press, Yen On, Ize Press and Yen Audio: one record per volume with ISBN lookups, authors, narrators, series, page counts, release dates, genres and covers.",
+      "image": "ghcr.io/bookorbit/yenpress-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/yenpress",
+      "homepage": "https://yenpress.com",
+      "color": "#6ebe44",
+      "mediaTypes": [
+        "book",
+        "comic",
+        "audiobook"
+      ],
+      "languages": [
+        "en"
+      ]
+    },
+    {
       "key": "yes24",
       "name": "YES24",
       "summary": "Korean books and comics from YES24: titles, covers, authors, publishers, descriptions, series, genres, pages, publication dates, ratings and ISBNs.",

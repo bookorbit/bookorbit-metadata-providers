@@ -22,6 +22,7 @@ release.
 | [Romance.io](providers/romanceio) | Romance books from [Romance.io](https://www.romance.io): community topics, ratings and steam/spice levels | `ghcr.io/bookorbit/romanceio-provider` |
 | [Soundbooth Theater](providers/soundbooththeater) | English audiobooks from [Soundbooth Theater](https://soundbooththeater.com): narrators, series, descriptions and runtimes | `ghcr.io/bookorbit/soundbooththeater-provider` |
 | [Yandex Books](providers/yandexbooks) | Russian books, audiobooks and comics from [Yandex Books](https://books.yandex.ru): descriptions, publishers, series, genres, narrators and running times. No ISBNs, which the site does not show | `ghcr.io/bookorbit/yandexbooks-provider` |
+| [Yen Press](providers/yenpress) | Manga, manhwa, light novels and audiobooks published in English by [Yen Press](https://yenpress.com) and its imprints: one record per volume, with ISBN lookups, authors, page counts and release dates | `ghcr.io/bookorbit/yenpress-provider` |
 | [YES24](providers/yes24) | Korean books and comics from [YES24](https://www.yes24.com): descriptions, authors, publishers, series, genres, ratings and ISBNs | `ghcr.io/bookorbit/yes24-provider` |
 
 LubimyCzytac used to be built into BookOrbit. It keeps its old key, so the ids already on your books
