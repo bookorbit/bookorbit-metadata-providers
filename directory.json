@@ -71,6 +71,23 @@
       ]
     },
     {
+      "key": "fakku",
+      "name": "FAKKU",
+      "summary": "Officially licensed English hentai manga and doujinshi (18+) from FAKKU: works, volumes, books, artists, tags, page counts and covers. Every record is marked Adult. No ISBNs.",
+      "image": "ghcr.io/bookorbit/fakku-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/fakku",
+      "homepage": "https://www.fakku.net",
+      "color": "#ab2328",
+      "mediaTypes": [
+        "comic"
+      ],
+      "languages": [
+        "en"
+      ]
+    },
+    {
       "key": "fantlab",
       "name": "FantLab",
       "summary": "Russian-language science fiction and fantasy from FantLab: works, editions by ISBN, series, genres and ratings.",
