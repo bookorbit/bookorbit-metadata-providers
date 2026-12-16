@@ -71,6 +71,21 @@
       ]
     },
     {
+      "key": "ehentai",
+      "name": "E-Hentai",
+      "summary": "Doujinshi, manga and artist CG from the E-Hentai galleries: clean titles, artists, circles, languages, page counts, ratings, tags and covers. Includes adult works by default; can be limited to all-ages galleries.",
+      "image": "ghcr.io/bookorbit/ehentai-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/ehentai",
+      "homepage": "https://e-hentai.org",
+      "color": "#5c0d12",
+      "mediaTypes": [
+        "comic"
+      ],
+      "languages": []
+    },
+    {
       "key": "fantlab",
       "name": "FantLab",
       "summary": "Russian-language science fiction and fantasy from FantLab: works, editions by ISBN, series, genres and ratings.",
