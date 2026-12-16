@@ -10,6 +10,9 @@ pub const VERSION: &str = "0.1.0";
 /// MangaDex's content ratings, mildest first.
 pub const CONTENT_RATINGS: [&str; 4] = ["safe", "suggestive", "erotica", "pornographic"];
 
+/// The ratings whose works are adult: marked `Adult`, and left out by `EXCLUDE_ADULT`.
+pub const ADULT_RATINGS: [&str; 2] = ["erotica", "pornographic"];
+
 pub struct Config {
     pub auth_token: Option<String>,
     /// Where record links point.
@@ -34,8 +37,10 @@ async fn main() {
         "USER_AGENT",
         &format!("bookorbit-mangadex-provider/{VERSION}"),
     );
-    let content_ratings =
-        content_ratings(&env("MANGADEX_CONTENT_RATINGS", &CONTENT_RATINGS.join(",")));
+    let content_ratings = content_ratings(
+        &env("MANGADEX_CONTENT_RATINGS", &CONTENT_RATINGS.join(",")),
+        env_flag("EXCLUDE_ADULT"),
+    );
     // MangaDex allows about 5 requests a second per IP; 2 in flight and 300 ms between starts
     // stay well inside that, shared with anything else on the same address.
     let concurrency = env("MAX_CONCURRENCY", "2")
@@ -72,10 +77,11 @@ async fn main() {
     axum::serve(listener, app).await.expect("server stopped");
 }
 
-/// The known ratings named in a comma-separated list; an unknown one stops the start, so a typo
-/// never quietly hides or shows a rating.
-fn content_ratings(list: &str) -> Vec<String> {
-    let ratings: Vec<String> = list
+/// The known ratings named in a comma-separated list, without the adult ones when
+/// `exclude_adult` is set; an unknown one stops the start, so a typo never quietly hides or shows
+/// a rating.
+fn content_ratings(list: &str, exclude_adult: bool) -> Vec<String> {
+    let mut ratings: Vec<String> = list
         .split(',')
         .map(|rating| rating.trim().to_lowercase())
         .filter(|rating| !rating.is_empty())
@@ -91,7 +97,22 @@ fn content_ratings(list: &str) -> Vec<String> {
         !ratings.is_empty(),
         "MANGADEX_CONTENT_RATINGS must name at least one rating"
     );
+    if exclude_adult {
+        ratings.retain(|rating| !ADULT_RATINGS.contains(&rating.as_str()));
+        assert!(
+            !ratings.is_empty(),
+            "MANGADEX_CONTENT_RATINGS names only adult ratings, which EXCLUDE_ADULT leaves out"
+        );
+    }
     ratings
+}
+
+/// `true`, `1`, `yes` or `on`, in any case; anything else, or unset, is off.
+fn env_flag(key: &str) -> bool {
+    matches!(
+        env(key, "false").to_lowercase().as_str(),
+        "1" | "true" | "yes" | "on"
+    )
 }
 
 fn env(key: &str, fallback: &str) -> String {
@@ -99,4 +120,34 @@ fn env(key: &str, fallback: &str) -> String {
         .ok()
         .filter(|value| !value.is_empty())
         .unwrap_or_else(|| fallback.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn exclude_adult_leaves_the_adult_ratings_out() {
+        let all = CONTENT_RATINGS.join(",");
+        assert_eq!(content_ratings(&all, false), CONTENT_RATINGS);
+        assert_eq!(content_ratings(&all, true), ["safe", "suggestive"]);
+        // Whatever the list names, the switch takes erotica and pornographic off it.
+        assert_eq!(content_ratings("safe, Erotica", true), ["safe"]);
+        assert_eq!(
+            content_ratings("safe,suggestive", true),
+            ["safe", "suggestive"]
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "only adult ratings")]
+    fn exclude_adult_with_only_adult_ratings_stops_the_start() {
+        content_ratings("erotica,pornographic", true);
+    }
+
+    #[test]
+    #[should_panic(expected = "unknown rating")]
+    fn an_unknown_rating_stops_the_start() {
+        content_ratings("safe,spicy", false);
+    }
 }

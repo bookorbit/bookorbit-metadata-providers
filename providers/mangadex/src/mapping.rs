@@ -276,10 +276,10 @@ fn genres_and_tags(m: &Manga) -> (Vec<String>, Vec<String>) {
     if let Some(demographic) = a.publication_demographic.as_deref() {
         genres.push(capitalize(demographic));
     }
-    if matches!(
-        a.content_rating.as_deref(),
-        Some("erotica" | "pornographic")
-    ) {
+    if a.content_rating
+        .as_deref()
+        .is_some_and(|rating| crate::ADULT_RATINGS.contains(&rating))
+    {
         genres.push("Adult".to_string());
     }
     (unique(&genres), unique(&tags))

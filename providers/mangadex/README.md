@@ -31,7 +31,8 @@ has the steps. To build it yourself: `docker build -t mangadex-provider .`, or w
 | `MANGADEX_UPLOADS` | `https://uploads.mangadex.org` | Where cover links point |
 | `MANGADEX_SITE` | `https://mangadex.org` | Where record links point |
 | `MANGADEX_LANGUAGE` | `en` | Language preferred for titles, descriptions and covers when the client sends no `language` |
-| `MANGADEX_CONTENT_RATINGS` | `safe,suggestive,erotica,pornographic` | Which of MangaDex's content ratings are searched and looked up. `safe,suggestive` leaves adult works out |
+| `MANGADEX_CONTENT_RATINGS` | `safe,suggestive,erotica,pornographic` | Which of MangaDex's content ratings are searched and looked up |
+| `EXCLUDE_ADULT` | `false` | `true` leaves adult works (erotica, pornographic) out of search and lookup, the same as `MANGADEX_CONTENT_RATINGS=safe,suggestive`. With both set, it takes those two off whatever the list names |
 | `MAX_CONCURRENCY` | `2` | Requests to MangaDex in flight at once |
 | `MIN_INTERVAL_MS` | `300` | Gap between the starts of two requests to MangaDex |
 | `USER_AGENT` | `bookorbit-mangadex-provider/0.1.0` | |
@@ -55,8 +56,9 @@ record it fills.
 | `GET /search?query=&author=&language=&mediaType=&limit=` | `limit` defaults to 5, at most 20. `language` picks the title, description and cover edition |
 | `GET /book/{id}?language=` | A MangaDex manga id, or one volume of it (`801513ba-a712-498c-8f57-cae55b38cc92v3`) |
 
-Status codes: `400` no query, `401` bad token, `404` unknown id or an excluded content rating, `429`
-with `Retry-After` when MangaDex throttles or the queue is long, `502` when MangaDex fails.
+Status codes: `400` no query, `401` bad token, `404` unknown id or an excluded content rating (an
+adult one with `EXCLUDE_ADULT`), `429` with `Retry-After` when MangaDex throttles or the queue is
+long, `502` when MangaDex fails.
 
 A search or a lookup costs MangaDex two requests (the record and its statistics), and one to three
 more for a volume's covers, one page of 100 covers each.
