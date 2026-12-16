@@ -1,0 +1,786 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>チェンソーマン books iss-ndl-opac - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?title=%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3&amp;mediatype=books&amp;dpid=iss-ndl-opac&amp;cnt=20</link>
+    <description>Search results for title=チェンソーマン mediatype=books dpid=iss-ndl-opac cnt=20</description>
+    <language>ja</language>
+    <openSearch:totalResults>53</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>20</openSearch:itemsPerPage>
+    <item>
+      <title>生きのびるための現代少年マンガ論 : 『進撃の巨人』『鬼滅の刃』『呪術廻戦』『チェンソーマン』を読み解く</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034916014</link>
+      <description><![CDATA[<p>草思社,2026,978-4-7942-2864-2<p><ul><li>タイトル：生きのびるための現代少年マンガ論 : 『進撃の巨人』『鬼滅の刃』『呪術廻戦』『チェンソーマン』を読み解く</li><li>タイトル（読み）：イキノビル タメ ノ ゲンダイ ショウネン マンガロン : シンゲキ ノ キョジン キメツ ノ ヤイバ ジュジュツ カイセン チェンソーマン オ ヨミトク</li><li>責任表示：杉田俊介 著</li><li>NDC(10)：726.101</li></ul>]]></description>
+      <author>杉田, 俊介,杉田俊介 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034916014</guid>
+      <pubDate>Thu, 8 Oct 2026 18:58:54 +0900</pubDate>
+      <dc:title>生きのびるための現代少年マンガ論 : 『進撃の巨人』『鬼滅の刃』『呪術廻戦』『チェンソーマン』を読み解く</dc:title>
+      <dcndl:titleTranscription>イキノビル タメ ノ ゲンダイ ショウネン マンガロン : シンゲキ ノ キョジン キメツ ノ ヤイバ ジュジュツ カイセン チェンソーマン オ ヨミトク</dcndl:titleTranscription>
+      <dc:creator>杉田, 俊介</dc:creator>
+      <dcndl:creatorTranscription>スギタ, シュンスケ</dcndl:creatorTranscription>
+      <dc:publisher>草思社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2026</dc:date>
+      <dcterms:issued>2026.9</dcterms:issued>
+      <dcndl:price>2000円</dcndl:price>
+      <dc:extent>237p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-7942-2864-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034916014</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24307012</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34908969</dc:identifier>
+      <dc:subject>漫画--日本</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">KC486</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.101</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1120359118"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921280991"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1155073278"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1126031450"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.yamanashi.jp/licsxp-opac/WOpacMnuTopInitAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000124812"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/5139737/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B17327872"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000153798"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007001596938"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1120758287"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110927950"/>
+      <rdfs:seeAlso rdf:resource="https://alislibopac.bunmori.tokushima.jp/winj/opac/switch-detail-iccap.do?bibid=1111789746"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1130717409"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1112119984"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1102774943"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1140379980"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034916014"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970028463617762457"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784794228642"/>
+      <dc:description> 2026</dc:description>
+    </item>
+    <item>
+      <title>劇場版チェンソーマン : レゼ篇 : メモリアルコレクション</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034729207</link>
+      <description><![CDATA[<p>[東宝],2025,<p><ul><li>タイトル：劇場版チェンソーマン : レゼ篇 : メモリアルコレクション</li><li>タイトル（読み）：ゲキジョウバン チェンソーマン : レゼ ヘン : メモリアル コレクション</li><li>責任表示：中嶋竜 構成・執筆</li></ul>]]></description>
+      <author>中嶋竜 構成・執筆</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034729207</guid>
+      <pubDate>Thu, 4 Jun 2026 23:13:48 +0900</pubDate>
+      <dc:title>劇場版チェンソーマン : レゼ篇 : メモリアルコレクション</dc:title>
+      <dcndl:titleTranscription>ゲキジョウバン チェンソーマン : レゼ ヘン : メモリアル コレクション</dcndl:titleTranscription>
+      <dc:publisher>[東宝]</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>[2025]</dcterms:issued>
+      <dcndl:price>非売品</dcndl:price>
+      <dc:extent>[8] 枚</dc:extent>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034729207</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24261798</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">Y93</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034729207"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン : 恋・花・チェンソー・ガイド</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034455921</link>
+      <description><![CDATA[<p>集英社,2025,<p><ul><li>タイトル：チェンソーマン : 恋・花・チェンソー・ガイド</li><li>タイトル（読み）：チェンソーマン : コイ ・ ハナ ・ チェンソー ・ ガイド</li><li>責任表示：藤本タツキ [著]</li><li>シリーズ名：Jump comics = ジャンプコミックス</li><li>シリーズ名（読み）：Jump comics = ジャンプ コミックス</li><li>NDC(10)：778.77</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ [著]</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034455921</guid>
+      <pubDate>Wed, 24 Dec 2025 18:58:37 +0900</pubDate>
+      <dc:title>チェンソーマン : 恋・花・チェンソー・ガイド</dc:title>
+      <dcndl:titleTranscription>チェンソーマン : コイ ・ ハナ ・ チェンソー ・ ガイド</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>Jump comics = ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>Jump comics = ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.9</dcterms:issued>
+      <dcndl:price>非売品</dcndl:price>
+      <dc:extent>79 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034455921</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24203304</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">Y88</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">778.77</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034455921"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン公安対魔特異課秘匿調書</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I031416922</link>
+      <description><![CDATA[<p>コスミック出版,2021,978-4-7747-8973-6<p><ul><li>タイトル：チェンソーマン公安対魔特異課秘匿調書</li><li>タイトル（読み）：チェンソーマン コウアン タイマ トクイカ ヒトク チョウショ</li><li>シリーズ名：COSMIC MOOK</li><li>NDC(10)：726.101</li></ul>]]></description>
+      <author/>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I031416922</guid>
+      <pubDate>Wed, 23 Jun 2021 01:01:36 +0900</pubDate>
+      <dc:title>チェンソーマン公安対魔特異課秘匿調書</dc:title>
+      <dcndl:titleTranscription>チェンソーマン コウアン タイマ トクイカ ヒトク チョウショ</dcndl:titleTranscription>
+      <dcndl:seriesTitle>COSMIC MOOK</dcndl:seriesTitle>
+      <dc:publisher>コスミック出版</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2021</dc:date>
+      <dcterms:issued>2021.6</dcterms:issued>
+      <dcndl:price>900円</dcndl:price>
+      <dc:extent>175p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-7747-8973-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">031416922</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23542874</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07468268</dc:identifier>
+      <dc:subject>漫画</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">Y94</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.101</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>カバーによる情報あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I031416922"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B13931173"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784774789736"/>
+      <dc:description> 2021</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン考察の悪魔</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I031297393</link>
+      <description><![CDATA[<p>メディアソフト,2021,978-4-86714-195-3<p><ul><li>タイトル：チェンソーマン考察の悪魔</li><li>タイトル（読み）：チェンソーマン コウサツ ノ アクマ</li><li>シリーズ名：MSムック</li><li>シリーズ名（読み）：エムエス ムック</li><li>NDC(10)：726.101</li></ul>]]></description>
+      <author/>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I031297393</guid>
+      <pubDate>Wed, 1 Sep 2021 02:05:01 +0900</pubDate>
+      <dc:title>チェンソーマン考察の悪魔</dc:title>
+      <dcndl:titleTranscription>チェンソーマン コウサツ ノ アクマ</dcndl:titleTranscription>
+      <dcndl:seriesTitle>MSムック</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>エムエス ムック</dcndl:seriesTitleTranscription>
+      <dc:publisher>メディアソフト</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2021</dc:date>
+      <dcterms:issued>2021.4</dcterms:issued>
+      <dcndl:price>900円</dcndl:price>
+      <dc:extent>195p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-86714-195-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">031297393</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23573254</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07464810</dc:identifier>
+      <dc:subject>漫画</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">Y94</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.101</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I031297393"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B13909991"/>
+      <dc:description> 2021</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン : バディ・ストーリーズ</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I031734000</link>
+      <description><![CDATA[<p>集英社,2021,978-4-08-703518-6<p><ul><li>タイトル：チェンソーマン : バディ・ストーリーズ</li><li>タイトル（読み）：チェンソーマン : バディ ストーリーズ</li><li>責任表示：藤本タツキ 原作,菱川さかく 小説</li><li>シリーズ名：JUMP j BOOKS</li><li>NDC(10)：913.6</li></ul>]]></description>
+      <author>藤本, タツキ,菱川, さかく,藤本タツキ 原作,菱川さかく 小説</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I031734000</guid>
+      <pubDate>Wed, 17 Nov 2021 23:54:59 +0900</pubDate>
+      <dc:title>チェンソーマン : バディ・ストーリーズ</dc:title>
+      <dcndl:titleTranscription>チェンソーマン : バディ ストーリーズ</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dc:creator>菱川, さかく</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ヒシカワ, サカク</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>JUMP j BOOKS</dcndl:seriesTitle>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2021</dc:date>
+      <dcterms:issued>2021.11</dcterms:issued>
+      <dcndl:price>700円</dcndl:price>
+      <dc:extent>220p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-703518-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">031734000</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23608681</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34265788</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH971</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">913.6</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113919415"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.sagamihara.kanagawa.jp/TOSHOW/asp/WwShousaiKen.aspx?FCode=2587836"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000015114232"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007001165227"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009812537592"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110546260"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000002986544"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I031734000"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4373428"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4488085"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B14001342"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970586434873630370"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08703518013984000000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784087035186"/>
+      <dc:description> 2021</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I029534501</link>
+      <description><![CDATA[<p>1,集英社,2019,978-4-08-881780-4<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I029534501</guid>
+      <pubDate>Mon, 31 Jan 2022 20:34:46 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>1</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2019</dc:date>
+      <dcterms:issued>2019.3</dcterms:issued>
+      <dcndl:price>440円</dcndl:price>
+      <dc:extent>187p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-881780-4</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">029534501</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23191359</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07423954</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920693459"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002010016642"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I029534501"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16541290"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484919925944"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971712334782433048"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000018920100"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088817804"/>
+      <dc:description> 2019</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I031187373</link>
+      <description><![CDATA[<p>10,集英社,2021,978-4-08-882527-4<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I031187373</guid>
+      <pubDate>Fri, 5 Feb 2021 00:25:41 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>10</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2021</dc:date>
+      <dcterms:issued>2021.1</dcterms:issued>
+      <dcndl:price>440円</dcndl:price>
+      <dc:extent>1冊</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-882527-4</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">031187373</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23481422</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07461492</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920821640"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002010081724"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I031187373"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16546633"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484919925146"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959898873251"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08882527881780315501"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000018921000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088825274"/>
+      <dc:description> 2021</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I031297300</link>
+      <description><![CDATA[<p>11,集英社,2021,978-4-08-882576-2<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I031297300</guid>
+      <pubDate>Mon, 12 Apr 2021 19:58:32 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>11</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2021</dc:date>
+      <dcterms:issued>2021.3</dcterms:issued>
+      <dcndl:price>440円</dcndl:price>
+      <dc:extent>1冊</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-882576-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">031297300</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23509908</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07464069</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920834275"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002010097959"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I031297300"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16546931"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484963660340"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959898873389"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08882576881780315501"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000018921100"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088825762"/>
+      <dc:description> 2021</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I032401013</link>
+      <description><![CDATA[<p>12,集英社,2022,978-4-08-883271-5<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I032401013</guid>
+      <pubDate>Sat, 22 Oct 2022 00:02:21 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>12</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2022</dc:date>
+      <dcterms:issued>2022.10</dcterms:issued>
+      <dcndl:price>440円</dcndl:price>
+      <dc:extent>189p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-883271-5</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">032401013</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23746177</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07493556</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920968670"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002210050520"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I032401013"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16551466"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970586434873630631"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000024401500"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088832715"/>
+      <dc:description> 2022</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I032561457</link>
+      <description><![CDATA[<p>13,集英社,2023,978-4-08-883316-3<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I032561457</guid>
+      <pubDate>Tue, 24 Jan 2023 02:37:52 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>13</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2023</dc:date>
+      <dcterms:issued>2023.1</dcterms:issued>
+      <dcndl:price>480円</dcndl:price>
+      <dc:extent>175p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-883316-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">032561457</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23785096</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07498006</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920989937"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002210075393"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I032561457"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16552146"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970867909850749240"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000026182400"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088833163"/>
+      <dc:description> 2023</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I032730674</link>
+      <description><![CDATA[<p>14,集英社,2023,978-4-08-883464-1<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I032730674</guid>
+      <pubDate>Mon, 1 May 2023 18:57:23 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>14</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2023</dc:date>
+      <dcterms:issued>2023.4</dcterms:issued>
+      <dcndl:price>480円</dcndl:price>
+      <dc:extent>180p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-883464-1</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">032730674</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23826537</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07503431</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921011326"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002310003343"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I032730674"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16552721"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484921251611"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000027596100"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088834641"/>
+      <dc:description> 2023</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I032955457</link>
+      <description><![CDATA[<p>15,集英社,2023,978-4-08-883598-3<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I032955457</guid>
+      <pubDate>Thu, 24 Aug 2023 02:40:42 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>15</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2023</dc:date>
+      <dcterms:issued>2023.8</dcterms:issued>
+      <dcndl:price>480円</dcndl:price>
+      <dc:extent>182p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-883598-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">032955457</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23873855</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07511105</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921036476"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002310033278"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I032955457"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16553549"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970867909852153787"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000030125600"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088835983"/>
+      <dc:description> 2023</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033179729</link>
+      <description><![CDATA[<p>16,集英社,2023,978-4-08-883701-7<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033179729</guid>
+      <pubDate>Wed, 20 Dec 2023 20:53:49 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>16</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2023</dc:date>
+      <dcterms:issued>2023.12</dcterms:issued>
+      <dcndl:price>480円</dcndl:price>
+      <dc:extent>171p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-883701-7</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033179729</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23922709</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07517666</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921064141"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002310067610"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033179729"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16554789"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959899953448"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000032991700"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088837017"/>
+      <dc:description> 2023</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033401102</link>
+      <description><![CDATA[<p>17,集英社,2024,978-4-08-884035-2<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033401102</guid>
+      <pubDate>Thu, 2 May 2024 23:41:33 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>17</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2024</dc:date>
+      <dcterms:issued>2024.4</dcterms:issued>
+      <dcndl:price>480円</dcndl:price>
+      <dc:extent>172p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-884035-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033401102</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23972175</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07523997</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921092382"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002410001889"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033401102"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16978468"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970586434877168559"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000040009100"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088840352"/>
+      <dc:description> 2024</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033615088</link>
+      <description><![CDATA[<p>18,集英社,2024,978-4-08-884155-7<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033615088</guid>
+      <pubDate>Thu, 15 Aug 2024 19:33:52 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>18</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2024</dc:date>
+      <dcterms:issued>2024.8</dcterms:issued>
+      <dcndl:price>520円</dcndl:price>
+      <dc:extent>175p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-884155-7</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033615088</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24012141</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07530709</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921120823"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002410036371"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033615088"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B17035582"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971150801991668380"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000050563300"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088841557"/>
+      <dc:description> 2024</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033816747</link>
+      <description><![CDATA[<p>19,集英社,2024,978-4-08-884313-1<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033816747</guid>
+      <pubDate>Tue, 17 Dec 2024 18:53:23 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>19</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2024</dc:date>
+      <dcterms:issued>2024.12</dcterms:issued>
+      <dcndl:price>520円</dcndl:price>
+      <dc:extent>1冊</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-884313-1</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033816747</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24061875</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07536891</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921145923"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002410066928"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033816747"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B17078672"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970024740593156994"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000055591000"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088843131"/>
+      <dc:description> 2024</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I029645144</link>
+      <description><![CDATA[<p>2,集英社,2019,978-4-08-881831-3<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I029645144</guid>
+      <pubDate>Mon, 31 Jan 2022 20:20:12 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>2</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2019</dc:date>
+      <dcterms:issued>2019.5</dcterms:issued>
+      <dcndl:price>440円</dcndl:price>
+      <dc:extent>184p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-881831-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">029645144</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23217881</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07427487</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920693461"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002010016649"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I029645144"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16541689"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970586434917078674"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970867909852237115"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000018920200"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088818313"/>
+      <dc:description> 2019</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034012015</link>
+      <description><![CDATA[<p>20,集英社,2025,978-4-08-884471-8<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034012015</guid>
+      <pubDate>Fri, 25 Apr 2025 22:48:04 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>20</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.4</dcterms:issued>
+      <dcndl:price>520円</dcndl:price>
+      <dc:extent>173p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-884471-8</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034012015</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24108290</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07543897</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921173655"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002510003526"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034012015"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B17128497"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971995065430131329"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000060935700"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088844718"/>
+      <dc:description> 2025</dc:description>
+    </item>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034163681</link>
+      <description><![CDATA[<p>21,集英社,2025,978-4-08-884593-7<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034163681</guid>
+      <pubDate>Fri, 8 Aug 2025 22:30:57 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>21</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2025</dc:date>
+      <dcterms:issued>2025.7</dcterms:issued>
+      <dcndl:price>520円</dcndl:price>
+      <dc:extent>181p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-884593-7</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034163681</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">24148848</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07548877</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <dc:description>出版</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921191540"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002510025222"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034163681"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B17163651"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970024979553190410"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000063375900"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088845937"/>
+      <dc:description> 2025</dc:description>
+    </item>
+  </channel>
+</rss>
