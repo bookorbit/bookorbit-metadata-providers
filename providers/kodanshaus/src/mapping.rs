@@ -73,15 +73,18 @@ pub struct AgeRating {
 }
 
 impl SeriesHit {
-    pub fn is_mature(&self) -> bool {
+    pub fn is_adult(&self) -> bool {
         self.age_rating
             .as_ref()
-            .is_some_and(|r| r.rating >= MATURE_AGE)
+            .is_some_and(|r| r.rating >= ADULT_AGE)
     }
 }
 
-/// Kodansha's "Mature" rating, the highest it gives.
-const MATURE_AGE: u32 = 18;
+/// Kodansha's "Mature" rating, 18+, the highest it gives.
+const ADULT_AGE: u32 = 18;
+
+/// The genre given to what Kodansha rates 18+, as the other BookOrbit providers mark adult works.
+const ADULT_GENRE: &str = "Adult";
 
 /// One edition of a volume: the print book or the ebook.
 #[derive(Debug, Default, Clone, PartialEq)]
@@ -107,6 +110,12 @@ pub struct VolumePage {
     pub print: Option<Edition>,
     pub digital: Option<Edition>,
     pub url: String,
+}
+
+impl VolumePage {
+    pub fn is_adult(&self) -> bool {
+        self.age_rating.is_some_and(|age| age >= ADULT_AGE)
+    }
 }
 
 fn regex(pattern: &str) -> Regex {
@@ -439,9 +448,8 @@ pub fn map_volume(page: &VolumePage, slug: &str, number: u32) -> BookMetadata {
     let isbn = either(|e| &e.isbn);
     let date = either(|e| &e.date);
     let mut genres = page.genres.clone();
-    if page.age_rating.is_some_and(|age| age >= MATURE_AGE) && !genres.iter().any(|g| g == "Mature")
-    {
-        genres.push("Mature".to_string());
+    if page.is_adult() && !genres.iter().any(|g| g == ADULT_GENRE) {
+        genres.push(ADULT_GENRE.to_string());
     }
     let series_name = page.series_name.clone();
     BookMetadata {
@@ -696,7 +704,7 @@ mod tests {
     }
 
     #[test]
-    fn marks_a_mature_volume() {
+    fn marks_an_adult_volume() {
         let p = page(include_str!("../testdata/volume-akira-1.html"));
         assert_eq!(p.age_rating, Some(18));
         // "N/A" for the ebook it never had.
@@ -704,7 +712,8 @@ mod tests {
         let book = map_volume(&p, "akira", 1);
         assert_eq!(book.title, "AKIRA, Volume 1");
         assert_eq!(book.isbn, "9781935429005");
-        assert_eq!(book.genres.last().map(String::as_str), Some("Mature"));
+        assert!(p.is_adult());
+        assert_eq!(book.genres.last().map(String::as_str), Some("Adult"));
         assert_eq!(book.pages, Some(352));
     }
 
@@ -736,7 +745,7 @@ mod tests {
         let names: Vec<(&str, &str, bool)> = body
             .data
             .iter()
-            .map(|s| (s.slug.as_str(), s.kind.as_str(), s.is_mature()))
+            .map(|s| (s.slug.as_str(), s.kind.as_str(), s.is_adult()))
             .collect();
         assert_eq!(
             names[..3],

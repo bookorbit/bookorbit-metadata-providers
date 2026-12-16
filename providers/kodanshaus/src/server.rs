@@ -153,8 +153,8 @@ async fn find(state: &AppState, asked: &Asked<'_>) -> Result<SearchAnswer, Upstr
             title = head;
         }
     }
-    if !state.cfg.include_mature {
-        hits.retain(|hit| !hit.is_mature());
+    if state.cfg.exclude_adult {
+        hits.retain(|hit| !hit.is_adult());
     }
 
     let wanted = asked.limit.min(MAX_RESULTS_PER_SEARCH);
@@ -182,6 +182,8 @@ async fn find(state: &AppState, asked: &Asked<'_>) -> Result<SearchAnswer, Upstr
             let (rank, result, slug) =
                 read.map_err(|error| UpstreamError::Failed(error.to_string()))?;
             match result {
+                // A volume rated 18+ in a series that is not.
+                Ok(Some((_, page))) if state.cfg.exclude_adult && page.is_adult() => {}
                 Ok(Some((number, page))) => {
                     let book = map_volume(&page, &slug, number);
                     found.push(Found {
@@ -263,6 +265,9 @@ async fn lookup(
         .await
         .unwrap_or_else(|_| Err(UpstreamError::Failed("timed out".into())));
     match result {
+        Ok(page) if state.cfg.exclude_adult && page.is_adult() => {
+            error(StatusCode::NOT_FOUND, "Not found")
+        }
         Ok(page) => Json(map_volume(&page, slug, number)).into_response(),
         Err(err) => upstream_error("lookup", err),
     }
@@ -441,14 +446,14 @@ mod tests {
 
     async fn provider_with(
         auth_token: Option<&str>,
-        include_mature: bool,
+        exclude_adult: bool,
     ) -> (String, Arc<Upstream>) {
         let upstream = Arc::new(Upstream::default());
         let base = fake_site(upstream.clone()).await;
         let cfg = Config {
             auth_token: auth_token.map(str::to_string),
             request_interval: Duration::ZERO,
-            include_mature,
+            exclude_adult,
         };
         let client = Client::new(&base, "test", Duration::ZERO, Duration::from_secs(3600));
         (
@@ -458,7 +463,7 @@ mod tests {
     }
 
     async fn provider(auth_token: Option<&str>) -> (String, Arc<Upstream>) {
-        provider_with(auth_token, true).await
+        provider_with(auth_token, false).await
     }
 
     async fn get_json(url: &str, auth: Option<&str>) -> (u16, serde_json::Value, HeaderMap) {
@@ -599,18 +604,23 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn search_marks_and_can_leave_out_mature_series() {
+    async fn adult_series_are_marked_and_can_be_left_out() {
         let (base, _) = provider(None).await;
         let (_, body, _) = get_json(&format!("{base}/search?query=Akira"), None).await;
         assert_eq!(ids(&body), ["akira.1", "akira-35th-anniversary-box-set.0"]);
         assert_eq!(
             body["matches"][0]["genres"],
-            json!(["Made into Anime", "Science-Fiction", "Thriller", "Mature"])
+            json!(["Made into Anime", "Science-Fiction", "Thriller", "Adult"])
         );
 
-        let (base, _) = provider_with(None, false).await;
+        let (base, _) = provider_with(None, true).await;
         let (code, body, _) = get_json(&format!("{base}/search?query=Akira"), None).await;
         assert_eq!((code, ids(&body).len()), (200, 0));
+        // A lookup of an 18+ volume is not found; one rated 16+ still answers.
+        let (code, _, _) = get_json(&format!("{base}/book/akira.1"), None).await;
+        assert_eq!(code, 404);
+        let (code, _, _) = get_json(&format!("{base}/book/attack-on-titan.1"), None).await;
+        assert_eq!(code, 200);
     }
 
     #[tokio::test]

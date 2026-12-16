@@ -12,8 +12,8 @@ pub struct Config {
     /// Gap between requests sent to kodansha.us. The site publishes no limit; its pages sit behind
     /// Cloudflare's cache, and the default stays well under what a person browsing it sends.
     pub request_interval: Duration,
-    /// Series Kodansha rates 18+ ("Mature") are searched too unless this is off.
-    pub include_mature: bool,
+    /// Leaves out what Kodansha rates 18+ ("Mature"): searches skip it, a lookup is not found.
+    pub exclude_adult: bool,
 }
 
 #[tokio::main]
@@ -29,7 +29,7 @@ async fn main() {
             .ok()
             .filter(|token| !token.is_empty()),
         request_interval: env_millis("REQUEST_INTERVAL_MS", 500),
-        include_mature: env_bool("INCLUDE_MATURE", true),
+        exclude_adult: env_bool("EXCLUDE_ADULT", false),
     };
     let client = kodansha::Client::new(
         &site,

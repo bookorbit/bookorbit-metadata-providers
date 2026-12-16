@@ -36,7 +36,7 @@ toolchain, `cargo run --release`.
 | `USER_AGENT` | `bookorbit-kodanshaus-provider/<version>` | |
 | `REQUEST_INTERVAL_MS` | `500` | Gap between requests sent to kodansha.us |
 | `VOLUME_CACHE_MINUTES` | `60` | How long a volume page read is kept |
-| `INCLUDE_MATURE` | `true` | `false` leaves the series Kodansha rates 18+ ("Mature") out of searches |
+| `EXCLUDE_ADULT` | `false` | `true` leaves out what Kodansha rates 18+ ("Mature"): searches skip it and a lookup answers `404` |
 
 kodansha.us needs no API key and publishes no rate limit; its pages are served through Cloudflare's
 cache. A search reads the site's own series search (a JSON endpoint its pages use) and then one
@@ -57,9 +57,10 @@ closes.
 | `GET /search?query=&author=&isbn=&mediaType=&limit=` | At most 3 records, fewer when `limit` is lower |
 | `GET /book/{id}` | One volume: the series slug and the volume number, `attack-on-titan.5` |
 
-Status codes: `400` no query, `401` bad token, `404` unknown id, `429` with `Retry-After` when
-kodansha.us throttles or the queue is long, `502` when kodansha.us fails (a Cloudflare challenge
-included). Audiobook searches and ISBN-only searches answer no matches.
+Status codes: `400` no query, `401` bad token, `404` unknown id (or an 18+ one with
+`EXCLUDE_ADULT`), `429` with `Retry-After` when kodansha.us throttles or the queue is long, `502`
+when kodansha.us fails (a Cloudflare challenge included). Audiobook searches and ISBN-only searches
+answer no matches.
 
 ## Mapping
 
@@ -85,8 +86,8 @@ included). Audiobook searches and ISBN-only searches answer no matches.
 - **Authors** are the creators the volume page names ("By ..."). The page gives no roles, and for
   some series names only the first creator; a box set may name none.
 - **Publisher** is Kodansha and the language English, for every record.
-- **Genres** are the site's tags ("Made into Anime", "Horror"). A volume Kodansha rates 18+ also
-  gets `Mature`, the site's own name for that rating.
+- **Genres** are the site's tags ("Made into Anime", "Horror"). A volume Kodansha rates 18+
+  ("Mature") also gets `Adult`, so a user can tell; `EXCLUDE_ADULT=true` leaves such volumes out.
 - **Cover** is the 1200-pixel JPEG from Kodansha's image service (production.image.azuki.co), which
   serves it to anyone, without cookies or a referer. The pages link the 800-pixel WebP.
 - **Description** is the volume's own, as plain text.
