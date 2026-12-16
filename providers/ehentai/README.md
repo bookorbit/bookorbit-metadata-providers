@@ -7,7 +7,7 @@ Rust: axum, tokio, reqwest with rustls, serde, regex and html-escape. The image 
 binary on `scratch`.
 
 **Adult content.** Most of E-Hentai is sexually explicit. Adult galleries are included by default
-and marked with the genre `Hentai`; set `EHENTAI_EXCLUDE_ADULT=true` to offer only E-Hentai's
+and marked with the genres `Adult` and `Hentai`; set `EXCLUDE_ADULT=true` to offer only E-Hentai's
 all-ages category, Non-H.
 
 ## Run
@@ -30,7 +30,7 @@ has the steps. To build it yourself: `docker build -t ehentai-provider .`, or wi
 |---|---|---|
 | `PORT` | `8080` | |
 | `AUTH_TOKEN` | unset | When set, `/search` and `/book/{id}` require this exact `Authorization` header |
-| `EHENTAI_EXCLUDE_ADULT` | `false` | `true` searches only the Non-H category and answers `404` for an adult gallery's id |
+| `EXCLUDE_ADULT` | `false` | `true` searches only the Non-H category and answers `404` for an adult gallery's id |
 | `EHENTAI_INTERVAL_MS` | `1500` | Gap between requests sent to E-Hentai |
 | `EHENTAI_SITE` | `https://e-hentai.org` | Gallery search, and the base of page links |
 | `EHENTAI_API` | `https://api.e-hentai.org/api.php` | The metadata API |
@@ -52,9 +52,9 @@ banned" page is answered as `429` with the ban's remaining time as `Retry-After`
 | `GET /search?query=&author=&language=&mediaType=&limit=` | `limit` defaults to 5, at most 20. A gallery address as `query` answers that gallery |
 | `GET /book/{id}` | `<gid>_<token>`, as in the gallery's address `https://e-hentai.org/g/<gid>/<token>/` |
 
-Status codes: `400` no query, `401` bad token, `404` unknown id, `429` with `Retry-After` when
-E-Hentai throttles or bans, or the queue is long, `502` when E-Hentai fails or answers a page that
-is not a search result.
+Status codes: `400` no query, `401` bad token, `404` unknown id (or an adult one with
+`EXCLUDE_ADULT`), `429` with `Retry-After` when E-Hentai throttles or bans, or the queue is long,
+`502` when E-Hentai fails or answers a page that is not a search result.
 
 ## Mapping
 
@@ -81,8 +81,9 @@ is not a search result.
   in title case when the title does not credit them.
 - **Language** is the `language:` tag as ISO 639-1. A gallery with no language tag has none:
   E-Hentai often leaves Japanese untagged, but not always.
-- **Genres** are the category (`Doujinshi`, `Manga`, `Artist CG`, `Non-H`), then `Hentai` for every
-  category but Non-H, then the `female:`, `male:`, `mixed:` and `other:` tags in title case.
+- **Genres** are the category (`Doujinshi`, `Manga`, `Artist CG`, `Non-H`), then `Adult` and
+  `Hentai` for every category but Non-H, then the `female:`, `male:`, `mixed:` and `other:` tags
+  in title case.
   **Tags** are the `parody:` and `character:` tags. A parody is not used as the series: it names
   the work parodied, not a run of books.
 - **Published** is the year the gallery was uploaded, which is the only date E-Hentai has. For a

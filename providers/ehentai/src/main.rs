@@ -32,9 +32,7 @@ async fn main() {
             .ok()
             .filter(|token| !token.is_empty()),
         exclude_adult: matches!(
-            env("EHENTAI_EXCLUDE_ADULT", "false")
-                .to_lowercase()
-                .as_str(),
+            env("EXCLUDE_ADULT", "false").to_lowercase().as_str(),
             "1" | "true" | "yes" | "on"
         ),
         // E-Hentai bans an IP that loads pages too fast, and its API asks for a pause of about 5

@@ -48,8 +48,12 @@ fn is_zero(value: &i64) -> bool {
 /// E-Hentai's category for galleries with no sexual content. Every other category is adult.
 pub const NON_H: &str = "Non-H";
 
-/// The genre that marks an adult gallery, so a library can tell it from an all-ages one.
-pub const ADULT_GENRE: &str = "Hentai";
+/// The genre that marks an adult gallery, so a library can tell it from an all-ages one, as the
+/// other BookOrbit providers mark theirs.
+pub const ADULT_GENRE: &str = "Adult";
+
+/// E-Hentai's own word for an adult gallery, kept beside [`ADULT_GENRE`].
+pub const HENTAI_GENRE: &str = "Hentai";
 
 /// Language tags that name a language. `translated`, `rewrite`, `speechless` and `text cleaned`
 /// describe the gallery, not its language.
@@ -164,6 +168,7 @@ pub fn map_gallery(g: &Gallery, site: &str) -> BookMetadata {
     let mut genres = vec![g.category.clone()];
     if is_adult(g) {
         genres.push(ADULT_GENRE.to_string());
+        genres.push(HENTAI_GENRE.to_string());
     }
     for ns in ["female", "male", "mixed", "other"] {
         for tag in tagged(g, ns) {
@@ -435,7 +440,7 @@ mod tests {
         assert_eq!(b.rating, Some(4.65));
         assert_eq!(b.media_type, "comic");
         assert_eq!(b.cover, "https://ehgt.org/w/01/241/14174-rcwsxbqi.webp");
-        assert_eq!(&b.genres[..3], ["Doujinshi", "Hentai", "Ahegao"]);
+        assert_eq!(&b.genres[..4], ["Doujinshi", "Adult", "Hentai", "Ahegao"]);
         assert!(b.genres.contains(&"Multi-Work Series".to_string()));
         assert!(b.genres.contains(&"X-Ray".to_string()));
         assert_eq!(&b.tags[..2], ["Dragon Quest III", "Cleric"]);
