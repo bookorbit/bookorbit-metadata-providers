@@ -124,7 +124,7 @@ async fn lookup(
         .await
         .unwrap_or_else(|_| Err(IrodoriError::Failed("timed out".into())));
     match result {
-        Ok(product) if !state.cfg.include_adult && is_adult(&product) => {
+        Ok(product) if state.cfg.exclude_adult && is_adult(&product) => {
             error(StatusCode::NOT_FOUND, "Not found")
         }
         Ok(product) => Json(map_product(&product)).into_response(),
@@ -146,8 +146,8 @@ async fn search_by_text(
     } else {
         format!("{series} {volume}")
     };
-    let include_adult = state.cfg.include_adult;
-    let suggestions = state.shop.search(&asked, !include_adult).await?;
+    let exclude_adult = state.cfg.exclude_adult;
+    let suggestions = state.shop.search(&asked, exclude_adult).await?;
     let (series, volume) = split_series(&asked).unwrap_or_default();
     let ids = pick_products(&suggestions, &asked, &series, &volume, limit);
 
@@ -156,14 +156,14 @@ async fn search_by_text(
         let shop = state.shop.clone();
         tasks.spawn(async move { (index, shop.product(&id).await) });
     }
-    // `None` for an adult work left out by `INCLUDE_ADULT=false`.
+    // `None` for an adult work left out by `EXCLUDE_ADULT=true`.
     let mut results: Vec<Option<Result<Option<BookMetadata>, IrodoriError>>> =
         (0..ids.len()).map(|_| None).collect();
     while let Some(joined) = tasks.join_next().await {
         let (index, result) = joined.map_err(|error| IrodoriError::Failed(error.to_string()))?;
         results[index] =
             Some(result.map(|product| {
-                (include_adult || !is_adult(&product)).then(|| map_product(&product))
+                (!exclude_adult || !is_adult(&product)).then(|| map_product(&product))
             }));
     }
 
@@ -435,19 +435,19 @@ mod tests {
         format!("http://{addr}")
     }
 
-    async fn provider_with(fake: Arc<Fake>, token: Option<&str>, include_adult: bool) -> String {
+    async fn provider_with(fake: Arc<Fake>, token: Option<&str>, exclude_adult: bool) -> String {
         let upstream = fake_shop(fake).await;
         let cfg = Config {
             auth_token: token.map(str::to_string),
             request_interval: Duration::from_millis(1000),
-            include_adult,
+            exclude_adult,
         };
         let client = Client::new(&upstream, "test", 2, Duration::ZERO);
         serve(routes(Arc::new(cfg), Arc::new(client))).await
     }
 
     async fn provider(fake: Arc<Fake>, token: Option<&str>) -> String {
-        provider_with(fake, token, true).await
+        provider_with(fake, token, false).await
     }
 
     async fn get(base: &str, path: &str, auth: Option<&str>) -> (u16, String, HeaderMap) {
@@ -571,7 +571,7 @@ mod tests {
     #[tokio::test]
     async fn excluding_adult_works_narrows_the_search_and_drops_them() {
         let fake = Fake::new();
-        let base = provider_with(fake.clone(), None, false).await;
+        let base = provider_with(fake.clone(), None, true).await;
         let body = search_body(&get(&base, ONI_13, None).await.1);
         assert_eq!(ids(&body), ["6918"]);
         assert_eq!(fake.searches()[0]["category_id"], "287");

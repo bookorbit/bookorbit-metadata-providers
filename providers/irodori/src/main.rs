@@ -19,8 +19,8 @@ const MAX_IN_FLIGHT: usize = 2;
 pub struct Config {
     pub auth_token: Option<String>,
     pub request_interval: Duration,
-    /// False when the operator asked for all-ages works only.
-    pub include_adult: bool,
+    /// True when the operator asked for all-ages works only.
+    pub exclude_adult: bool,
 }
 
 #[tokio::main]
@@ -34,15 +34,13 @@ async fn main() {
         .and_then(|value| value.trim().parse::<u64>().ok())
         .unwrap_or(DEFAULT_REQUEST_INTERVAL_MS)
         .max(MIN_REQUEST_INTERVAL_MS);
-    let include_adult = std::env::var("INCLUDE_ADULT")
-        .map(|value| !is_false(&value))
-        .unwrap_or(true);
+    let exclude_adult = std::env::var("EXCLUDE_ADULT").is_ok_and(|value| is_true(&value));
     let cfg = Config {
         auth_token: std::env::var("AUTH_TOKEN")
             .ok()
             .filter(|token| !token.is_empty()),
         request_interval: Duration::from_millis(interval_ms),
-        include_adult,
+        exclude_adult,
     };
     let client = irodori::Client::new(&site, &user_agent, MAX_IN_FLIGHT, cfg.request_interval);
     let app = server::routes(Arc::new(cfg), Arc::new(client));
@@ -52,7 +50,7 @@ async fn main() {
         .await
         .expect("could not bind the port");
     eprintln!(
-        "[provider] [start] port={port} site={site} version={VERSION} intervalMs={interval_ms} includeAdult={include_adult} - listening"
+        "[provider] [start] port={port} site={site} version={VERSION} intervalMs={interval_ms} excludeAdult={exclude_adult} - listening"
     );
     axum::serve(listener, app).await.expect("server stopped");
 }
@@ -64,9 +62,9 @@ fn env(key: &str, fallback: &str) -> String {
         .unwrap_or_else(|| fallback.to_string())
 }
 
-fn is_false(value: &str) -> bool {
+fn is_true(value: &str) -> bool {
     matches!(
         value.trim().to_ascii_lowercase().as_str(),
-        "false" | "0" | "no" | "off"
+        "true" | "1" | "yes" | "on"
     )
 }

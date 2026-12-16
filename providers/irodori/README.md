@@ -33,7 +33,7 @@ has the steps. To build it yourself: `docker build -t irodori-provider .`, or wi
 |---|---|---|
 | `PORT` | `8080` | |
 | `AUTH_TOKEN` | unset | When set, `/search` and `/book/{id}` require this exact `Authorization` header |
-| `INCLUDE_ADULT` | `true` | `false` leaves 18+ works out: searches ask the shop's all-ages category only and drop anything without the all-ages badge, and looking up an 18+ work answers `404` |
+| `EXCLUDE_ADULT` | `false` | `true` leaves 18+ works out: searches ask the shop's all-ages category only and drop anything without the all-ages badge, and looking up an 18+ work answers `404` |
 | `REQUEST_INTERVAL_MS` | `1000` | Gap between requests to the shop. Values under 500 are raised to 500 |
 | `IRODORI_SITE` | `https://irodoricomics.com` | Where requests go. Record links always point at irodoricomics.com |
 
@@ -60,11 +60,11 @@ provider logs request paths and status codes, never a title.
 | `GET /search?query=&author=&mediaType=&limit=` | `limit` defaults to 5, at most 10 |
 | `GET /book/{id}` | An Irodori product id, such as `6918` |
 
-Status codes: `400` no query, `401` bad token, `404` unknown id, `429` with `Retry-After` when the
-shop throttles or refuses the provider or the queue is long, `502` when the shop fails. A search
-where some pages could not be fetched still answers `200` with `"partial": true`. Audiobook
-searches answer an empty list without asking the shop. An ISBN alone is not a query, since the
-shop has none.
+Status codes: `400` no query, `401` bad token, `404` unknown id (or an 18+ one with
+`EXCLUDE_ADULT`), `429` with `Retry-After` when the shop throttles or refuses the provider or the
+queue is long, `502` when the shop fails. A search where some pages could not be fetched still
+answers `200` with `"partial": true`. Audiobook searches answer an empty list without asking the
+shop. An ISBN alone is not a query, since the shop has none.
 
 ## How it searches
 
