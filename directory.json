@@ -2,6 +2,24 @@
   "version": 1,
   "providers": [
     {
+      "key": "atsumoe",
+      "name": "Atsumaru",
+      "summary": "Manga, manhwa, manhua and light novels from Atsumaru (atsu.moe): English titles, creators, synopses, genres, ratings and per-volume covers. Reads the volume number from the book's title.",
+      "image": "ghcr.io/bookorbit/atsumoe-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/atsumoe",
+      "homepage": "https://atsu.moe",
+      "color": "#8e7ce6",
+      "mediaTypes": [
+        "book",
+        "comic"
+      ],
+      "languages": [
+        "en"
+      ]
+    },
+    {
       "key": "audiosilo",
       "name": "AudioSilo",
       "summary": "Audiobook metadata from AudioSilo Meta's community catalogue: descriptions, narrators, runtimes, identifiers, genres and series.",

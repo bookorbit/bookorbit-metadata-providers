@@ -1,0 +1,712 @@
+{
+ "mangaPage": {
+  "id": "CM0wz",
+  "title": "BERSERK",
+  "englishTitle": null,
+  "otherNames": [
+   "BERSERK",
+   "Beruseruku",
+   "베르세르크",
+   "Berserk",
+   "Berserk Max",
+   "Gatsu: El Guerrero Negro",
+   "Берсерк",
+   "Бярсерк",
+   "ברזרק",
+   "برزرک",
+   "برسرك",
+   "بيرسيرك",
+   "बर्जर्क",
+   "बर्सर्क",
+   "เทพมรณะ",
+   "เบอร์เซิร์ก",
+   "ベルセルク",
+   "剑风传奇",
+   "劍風傳奇",
+   "烙印勇士",
+   "烙印战士",
+   "烙印戰士"
+  ],
+  "authors": [
+   {
+    "id": "cmoc70me32am76nm1uva32222",
+    "name": "MIURA Kentaro",
+    "slug": "miura-kentaro",
+    "type": "Author"
+   },
+   {
+    "id": "cmoc5rjx91zzg6nm1bt7fvbz8",
+    "name": "Studio Gaga",
+    "slug": "studio-gaga",
+    "type": "Artist"
+   },
+   {
+    "id": "cmoc70me82am96nm1cqxs83gb",
+    "name": "MIURA Kentaro",
+    "slug": "miura-kentaro",
+    "type": "Artist"
+   },
+   {
+    "id": "cmoc70me62am86nm15cqjumxh",
+    "name": "MORI Kouji",
+    "slug": "mori-kouji",
+    "type": "Author"
+   }
+  ],
+  "genres": [
+   {
+    "id": "39",
+    "name": "Action",
+    "weight": "Defining"
+   },
+   {
+    "id": "37",
+    "name": "Adventure",
+    "weight": "Defining"
+   },
+   {
+    "id": "31",
+    "name": "Drama",
+    "weight": "Defining"
+   },
+   {
+    "id": "36",
+    "name": "Fantasy",
+    "weight": "Defining"
+   },
+   {
+    "id": "44",
+    "name": "Horror",
+    "weight": "Defining"
+   },
+   {
+    "id": "18",
+    "name": "Psychological",
+    "weight": "Defining"
+   },
+   {
+    "id": "22",
+    "name": "Supernatural",
+    "weight": "Defining"
+   },
+   {
+    "id": "5",
+    "name": "Tragedy",
+    "weight": "Core"
+   }
+  ],
+  "tags": [
+   {
+    "id": "403",
+    "name": "Betrayal",
+    "namePath": "Themes > Narrative Themes > Betrayal",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "421",
+    "name": "Body Horror",
+    "namePath": "Themes > Horror > Body Horror",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "472",
+    "name": "Cosmic Horror",
+    "namePath": "Themes > Horror > Cosmic Horror",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "1052",
+    "name": "Found Family",
+    "namePath": "Themes > Kinship > Found Family",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "262",
+    "name": "Gore",
+    "namePath": "Themes > Violence > Gore",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "458",
+    "name": "Philosophy",
+    "namePath": "Themes > Philosophy",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "750",
+    "name": "Rehabilitation",
+    "namePath": "Themes > Rehabilitation",
+    "weight": "Core",
+    "isSpoiler": true
+   },
+   {
+    "id": "227",
+    "name": "Revenge",
+    "namePath": "Themes > Violence > Revenge",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "238",
+    "name": "War",
+    "namePath": "Themes > War",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "656",
+    "name": "Dark Ambience",
+    "namePath": "Settings > Dark Ambience",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "450",
+    "name": "European Ambience",
+    "namePath": "Settings > European Ambience",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "259",
+    "name": "Mythology",
+    "namePath": "Settings > Mythology",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "121",
+    "name": "Magic",
+    "namePath": "World Building > Magic",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "394",
+    "name": "Curses",
+    "namePath": "Narrative Tropes > Curses",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "265",
+    "name": "Survival",
+    "namePath": "Narrative Tropes > Survival",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "160",
+    "name": "Demons",
+    "namePath": "Species & Creatures > Supernatural Beings > Demons",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "395",
+    "name": "Monsters",
+    "namePath": "Species & Creatures > Monsters",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "3133",
+    "name": "Mercenary",
+    "namePath": "Occupations > Hunters > Mercenary",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "497",
+    "name": "Witch",
+    "namePath": "Occupations > Magic Users > Witch",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "1858",
+    "name": "Armed Combat",
+    "namePath": "Activities > Conflict > Armed Combat",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "337",
+    "name": "Swordplay",
+    "namePath": "Activities > Physical Activities > Swordplay",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "391",
+    "name": "Travel",
+    "namePath": "Activities > Leisure > Travel",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "419",
+    "name": "Anti-Hero",
+    "namePath": "Character Archetype > Hero > Anti-Hero",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "7550",
+    "name": "Male Protagonist",
+    "namePath": "Character Types > Protagonists > Male Protagonist",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "3097",
+    "name": "Tragic Protagonist",
+    "namePath": "Character Types > Protagonists > Tragic Protagonist",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "8",
+    "name": "Seinen",
+    "namePath": "Audience Demographics > Male Oriented > Seinen",
+    "weight": "Core",
+    "isSpoiler": false
+   },
+   {
+    "id": "499",
+    "name": "Adoption",
+    "namePath": "Themes > Kinship > Adoption",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "117",
+    "name": "Coming of Age",
+    "namePath": "Themes > Coming of Age",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1034",
+    "name": "Corruption",
+    "namePath": "Themes > Politics > Corruption",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1084",
+    "name": "Cult",
+    "namePath": "Themes > Religion > Cult",
+    "weight": "Defining",
+    "isSpoiler": true
+   },
+   {
+    "id": "416",
+    "name": "Disability",
+    "namePath": "Themes > Health > Disability",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "230",
+    "name": "Military",
+    "namePath": "Themes > Military",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "3532",
+    "name": "Philosophical",
+    "namePath": "Themes > Philosophy > Philosophical",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "378",
+    "name": "Politics",
+    "namePath": "Themes > Politics",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "3304",
+    "name": "Prophecy",
+    "namePath": "Themes > Philosophy > Fate > Prophecy",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "3509",
+    "name": "Reflections on Human Existence",
+    "namePath": "Themes > Philosophy > Reflections on Human Existence",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "498",
+    "name": "Religion",
+    "namePath": "Themes > Religion",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1005",
+    "name": "Romantic Subplot",
+    "namePath": "Themes > Courtship > Romantic Subplot",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "236",
+    "name": "Super Powers",
+    "namePath": "Themes > Super Powers",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "749",
+    "name": "Torture",
+    "namePath": "Themes > Violence > Torture",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "630",
+    "name": "Dystopian",
+    "namePath": "Settings > Dystopian",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "748",
+    "name": "Age Regression",
+    "namePath": "Narrative Tropes > Character Change > Age Regression",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "283",
+    "name": "Amnesia",
+    "namePath": "Narrative Tropes > Memory Tropes > Amnesia",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "879",
+    "name": "Character Growth",
+    "namePath": "Narrative Tropes > Character Change > Character Growth",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "3171",
+    "name": "Extended Flashbacks",
+    "namePath": "Narrative Tropes > Storytelling Techniques > Flashbacks > Extended Flashbacks",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "713",
+    "name": "Kingdom Management",
+    "namePath": "Narrative Tropes > Kingdom Management",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1675",
+    "name": "Non-Linear Storytelling",
+    "namePath": "Narrative Tropes > Plot Structure > Non-Linear Storytelling",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "172",
+    "name": "Time Skip",
+    "namePath": "Narrative Tropes > Plot Structure > Time Manipulation > Time Skip",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "317",
+    "name": "Dragons",
+    "namePath": "Species & Creatures > Mythical Beast > Dragons",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "340",
+    "name": "Elves",
+    "namePath": "Species & Creatures > Non-human > Elves",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1201",
+    "name": "Fairy",
+    "namePath": "Species & Creatures > Fairy",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "176",
+    "name": "Gods",
+    "namePath": "Species & Creatures > Divine Beings > Gods",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "476",
+    "name": "Kaiju",
+    "namePath": "Species & Creatures > Monsters > Kaiju",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "385",
+    "name": "Monster Girls",
+    "namePath": "Species & Creatures > Monsters > Anthropomorphic > Monster People > Monster Girls",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "3270",
+    "name": "Skeleton",
+    "namePath": "Species & Creatures > Undead > Skeleton",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "3114",
+    "name": "Warrior",
+    "namePath": "Occupations > Warriors > Warrior",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "120",
+    "name": "Cannibalism",
+    "namePath": "Activities > Crimes > Cannibalism",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1872",
+    "name": "Large Scale Battles",
+    "namePath": "Activities > Conflict > Large Scale Battles",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "417",
+    "name": "Slavery",
+    "namePath": "Activities > Crimes > Slavery",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "500",
+    "name": "Dungeon",
+    "namePath": "Locations > Dungeon",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "336",
+    "name": "Foreign",
+    "namePath": "Locations > Foreign",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "387",
+    "name": "Tomboys",
+    "namePath": "Character Archetype > Tomboys",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "362",
+    "name": "Ensemble Cast",
+    "namePath": "Character Types > Supporting Cast > Ensemble Cast",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "1014",
+    "name": "Female Fighters",
+    "namePath": "Character Types > Female Fighters",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "158",
+    "name": "Primarily Adult Cast",
+    "namePath": "Character Types > Cast > Primarily Adult Cast",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "67",
+    "name": "Strong Male Lead",
+    "namePath": "Character Types > Male Lead > Strong Male Lead",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "424",
+    "name": "Medieval",
+    "namePath": "Time Period > Period Piece > Historical > Medieval",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "373",
+    "name": "Group Intercourse",
+    "namePath": "Sexual Content > Sexual Acts > Group Intercourse",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "15",
+    "name": "Mature",
+    "namePath": "Sexual Content > Intensity > Mature",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "600",
+    "name": "Sadism",
+    "namePath": "Sexual Content > Fetishes > BDSM > Sadism",
+    "weight": "Defining",
+    "isSpoiler": false
+   },
+   {
+    "id": "2020",
+    "name": "Amputee",
+    "namePath": "Themes > Health > Disability > Amputee",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "4400",
+    "name": "Art Evolution",
+    "namePath": "Themes > Art Evolution",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "3145",
+    "name": "Bad Experiences",
+    "namePath": "Themes > Bad Experiences",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "3183",
+    "name": "Dark Past",
+    "namePath": "Themes > Dark Past",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "983",
+    "name": "Dead Parents",
+    "namePath": "Themes > Kinship > Dead Parents",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "1199",
+    "name": "Godly Powers",
+    "namePath": "Themes > Super Powers > Godly Powers",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "3385",
+    "name": "Hatred",
+    "namePath": "Themes > Emotions > Hatred",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "3396",
+    "name": "Insanity",
+    "namePath": "Themes > Mental Health > Mental Illness > Insanity",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "3399",
+    "name": "Mental Breakdown",
+    "namePath": "Themes > Mental Health > Mental Illness > Mental Breakdown",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "614",
+    "name": "Mental Illness",
+    "namePath": "Themes > Mental Health > Mental Illness",
+    "weight": "Recurrent",
+    "isSpoiler": false
+   },
+   {
+    "id": "3305",
+    "name": "Friends Become Enemies",
+    "namePath": "Narrative Tropes > Character Change > Friends Become Enemies",
+    "weight": "Recurrent",
+    "isSpoiler": true
+   },
+   {
+    "id": "3131",
+    "name": "Human Becomes Nonhuman",
+    "namePath": "Narrative Tropes > Character Change > Human Becomes Nonhuman",
+    "weight": "Recurrent",
+    "isSpoiler": true
+   },
+   {
+    "id": "3214",
+    "name": "Enemies Become Friends",
+    "namePath": "Narrative Tropes > Character Change > Enemies Become Friends",
+    "weight": "Incidental",
+    "isSpoiler": true
+   },
+   {
+    "id": "757",
+    "name": "Meta",
+    "namePath": "Narrative Tropes > Storytelling Techniques > Meta",
+    "weight": "Incidental",
+    "isSpoiler": true
+   },
+   {
+    "id": "229",
+    "name": "Ghosts",
+    "namePath": "Species & Creatures > Supernatural Beings > Ghosts",
+    "weight": "Incidental",
+    "isSpoiler": true
+   }
+  ],
+  "synopsis": "His name is Guts, the Black Swordsman, a feared warrior spoken of only in whispers. Bearer of a gigantic sword, an iron hand, and the scars of countless battles and tortures, his flesh is also indelibly marked with The Brand, an unholy symbol that draws the forces of darkness to him and dooms him as their sacrifice. But Guts won’t take his fate lying down; he’ll cut a crimson swath of carnage through the ranks of the damned—and anyone else foolish enough to oppose him! Accompanied by Puck the Elf, more an annoyance than a companion, Guts relentlessly follows a dark, bloodstained path that leads only to death…or vengeance.\n\n*Source: Dark Horse Comics*",
+  "released": 599616000000,
+  "poster": {
+   "id": "posters/CjNJG6RuRRmsbQJ6.jpg",
+   "image": "posters/CjNJG6RuRRmsbQJ6.jpg",
+   "smallImage": "posters/CjNJG6RuRRmsbQJ6-w240.avif",
+   "mediumImage": "posters/CjNJG6RuRRmsbQJ6-w360.avif",
+   "largeImage": "posters/CjNJG6RuRRmsbQJ6-large.avif"
+  },
+  "status": "Ongoing",
+  "avgRating": 9.14951428571429,
+  "type": "Manga",
+  "medium": "Comic",
+  "isAdult": false,
+  "hasVolumes": false
+ },
+ "moments": {}
+}
