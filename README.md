@@ -10,6 +10,7 @@ release.
 
 | Provider | What it covers | Image |
 |---|---|---|
+| [AniList](providers/anilist) | Manga, manhwa, manhua and light novels from [AniList](https://anilist.co), adult works included, with community tags and the volume number taken from the file's title | `ghcr.io/bookorbit/anilist-provider` |
 | [AudioSilo](providers/audiosilo) | Audiobook metadata from the [AudioSilo Meta](https://meta.audiosilo.app) community catalogue | `ghcr.io/bookorbit/audiosilo-provider` |
 | [BnF](providers/bnf) | French books from the [Bibliothèque nationale de France](https://catalogue.bnf.fr): authors, editions, ISBN lookups, summaries, subjects, series and covers | `ghcr.io/bookorbit/bnf-provider` |
 | [Douban](providers/douban) | Chinese books from [book.douban.com](https://book.douban.com): titles, authors, publishers, ratings, ISBN lookups. No covers, which Douban serves only to its own pages | `ghcr.io/bookorbit/douban-provider` |
