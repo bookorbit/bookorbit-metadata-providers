@@ -88,6 +88,27 @@
       ]
     },
     {
+      "key": "irodori",
+      "name": "Irodori Comics",
+      "summary": "Officially licensed English translations of Japanese doujinshi from Irodori Comics, 18+ and all-ages: artists, Japanese titles, page counts, descriptions, tags, covers and series numbers. 18+ works carry an Adult genre and can be left out. No ISBNs or release dates.",
+      "image": "ghcr.io/bookorbit/irodori-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/irodori",
+      "homepage": "https://irodoricomics.com",
+      "color": "#4141ff",
+      "mediaTypes": [
+        "comic"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "th",
+        "zh"
+      ]
+    },
+    {
       "key": "jnovelclub",
       "name": "J-Novel Club",
       "summary": "Light novels and manga published in English by J-Novel Club. Reads the volume number from the book's title.",

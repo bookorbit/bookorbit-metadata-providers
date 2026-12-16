@@ -1,0 +1,1 @@
+{"status":"success","response":[{"no_results":true,"name":"No results found."}],"request":{"url":"\/index.php?route=journal3\/search&search=nonexistentxyzzy","get":{"route":"journal3\/search","search":"nonexistentxyzzy"},"post":[]}}
