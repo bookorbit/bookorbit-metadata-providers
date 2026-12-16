@@ -209,6 +209,24 @@
       "languages": []
     },
     {
+      "key": "sevenseas",
+      "name": "Seven Seas Entertainment",
+      "summary": "English manga, manhwa and light novels from the publisher Seven Seas, Ghost Ship and Steamship included: one record per volume with ISBN, page count, release date and cover.",
+      "image": "ghcr.io/bookorbit/sevenseas-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/sevenseas",
+      "homepage": "https://sevenseasentertainment.com",
+      "color": "#f69534",
+      "mediaTypes": [
+        "book",
+        "comic"
+      ],
+      "languages": [
+        "en"
+      ]
+    },
+    {
       "key": "soundbooththeater",
       "name": "Soundbooth Theater",
       "summary": "English audiobooks from Soundbooth Theater: narrators, series, descriptions, runtimes and covers.",
