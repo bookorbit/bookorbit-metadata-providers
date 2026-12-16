@@ -34,6 +34,24 @@
       ]
     },
     {
+      "key": "bookwalker",
+      "name": "BOOK☆WALKER",
+      "summary": "Japanese manga and light novels from the BOOK☆WALKER ebook store, volume by volume: series and volume numbers, authors, publishers, labels, release dates, page counts, descriptions, genres, ratings and covers. No ISBNs, which the store does not show.",
+      "image": "ghcr.io/bookorbit/bookwalker-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/bookwalker",
+      "homepage": "https://bookwalker.jp",
+      "color": "#ff6600",
+      "mediaTypes": [
+        "book",
+        "comic"
+      ],
+      "languages": [
+        "ja"
+      ]
+    },
+    {
       "key": "databazeknih",
       "name": "Databáze knih",
       "summary": "Czech and Slovak books, audiobooks and Czech translations from Databáze knih: descriptions, covers, series, genres, ratings, ISBN lookups, narrators and running times.",
