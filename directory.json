@@ -123,6 +123,24 @@
       ]
     },
     {
+      "key": "kodanshaus",
+      "name": "Kodansha USA",
+      "summary": "Manga and novels published in English by Kodansha USA, one record per volume: ISBNs, release dates, page counts, covers, descriptions, tags and series positions. Reads the volume number from the book's title.",
+      "image": "ghcr.io/bookorbit/kodanshaus-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/kodanshaus",
+      "homepage": "https://kodansha.us",
+      "color": "#f5333f",
+      "mediaTypes": [
+        "comic",
+        "book"
+      ],
+      "languages": [
+        "en"
+      ]
+    },
+    {
       "key": "libris",
       "name": "Libris",
       "summary": "Swedish books and audiobooks from Libris, the National Library of Sweden's catalogue.",
