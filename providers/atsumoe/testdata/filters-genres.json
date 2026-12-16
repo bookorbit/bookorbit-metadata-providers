@@ -1,0 +1,88 @@
+{
+ "genres": [
+  {
+   "id": "39",
+   "name": "Action"
+  },
+  {
+   "id": "46",
+   "name": "Adult"
+  },
+  {
+   "id": "37",
+   "name": "Adventure"
+  },
+  {
+   "id": "180",
+   "name": "Boys Love"
+  },
+  {
+   "id": "6",
+   "name": "Comedy"
+  },
+  {
+   "id": "31",
+   "name": "Drama"
+  },
+  {
+   "id": "36",
+   "name": "Fantasy"
+  },
+  {
+   "id": "4",
+   "name": "Girls Love"
+  },
+  {
+   "id": "10",
+   "name": "Hentai"
+  },
+  {
+   "id": "45",
+   "name": "Historical"
+  },
+  {
+   "id": "44",
+   "name": "Horror"
+  },
+  {
+   "id": "29",
+   "name": "Martial Arts"
+  },
+  {
+   "id": "32",
+   "name": "Mystery"
+  },
+  {
+   "id": "18",
+   "name": "Psychological"
+  },
+  {
+   "id": "9",
+   "name": "Romance"
+  },
+  {
+   "id": "1",
+   "name": "Sci-Fi"
+  },
+  {
+   "id": "7",
+   "name": "Slice of Life"
+  },
+  {
+   "id": "41",
+   "name": "Smut"
+  },
+  {
+   "id": "22",
+   "name": "Supernatural"
+  },
+  {
+   "id": "19",
+   "name": "Thriller"
+  },
+  {
+   "id": "5",
+   "name": "Tragedy"
+  }
+ ]
+}
