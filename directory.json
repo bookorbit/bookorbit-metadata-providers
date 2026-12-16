@@ -176,6 +176,24 @@
       "languages": []
     },
     {
+      "key": "mangapassion",
+      "name": "Manga-Passion",
+      "summary": "German manga and light novel editions from Manga-Passion, volume by volume: ISBNs, release dates, page counts, covers and the original Japanese work. Reads the volume number from the book's title.",
+      "image": "ghcr.io/bookorbit/mangapassion-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/mangapassion",
+      "homepage": "https://www.manga-passion.de",
+      "color": "#28408b",
+      "mediaTypes": [
+        "book",
+        "comic"
+      ],
+      "languages": [
+        "de"
+      ]
+    },
+    {
       "key": "moly",
       "name": "Moly",
       "summary": "Hungarian books and audiobooks from moly.hu: descriptions, series, editions with ISBNs and covers, narrators, tags and ratings.",
