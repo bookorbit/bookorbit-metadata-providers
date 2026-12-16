@@ -1,0 +1,88 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>チェンソーマン 3 books iss-ndl-opac - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?title=%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3%203&amp;mediatype=books&amp;dpid=iss-ndl-opac&amp;cnt=20</link>
+    <description>Search results for title=チェンソーマン 3 mediatype=books dpid=iss-ndl-opac cnt=20</description>
+    <language>ja</language>
+    <openSearch:totalResults>2</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>20</openSearch:itemsPerPage>
+    <item>
+      <title>チェンソーマン</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I029818943</link>
+      <description><![CDATA[<p>3,集英社,2019,978-4-08-882016-3<p><ul><li>タイトル：チェンソーマン</li><li>タイトル（読み）：チェンソーマン</li><li>責任表示：藤本タツキ 著</li><li>シリーズ名：ジャンプコミックス</li><li>シリーズ名（読み）：ジャンプ コミックス</li><li>NDC(10)：726.1</li></ul>]]></description>
+      <author>藤本, タツキ,藤本タツキ 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I029818943</guid>
+      <pubDate>Mon, 7 Feb 2022 18:23:15 +0900</pubDate>
+      <dc:title>チェンソーマン</dc:title>
+      <dcndl:titleTranscription>チェンソーマン</dcndl:titleTranscription>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>3</dcndl:volume>
+      <dcndl:seriesTitle>ジャンプコミックス</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ジャンプ コミックス</dcndl:seriesTitleTranscription>
+      <dc:publisher>集英社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2019</dc:date>
+      <dcterms:issued>2019.8</dcterms:issued>
+      <dcndl:price>440円</dcndl:price>
+      <dc:extent>191p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-08-882016-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">029818943</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23257347</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">07432576</dc:identifier>
+      <dcndl:genre>漫画</dcndl:genre>
+      <dcndl:genreTranscription>マンガ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">726.1</dc:subject>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920741030"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002010016657"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I029818943"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16542340"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971712334823934227"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971993809759140624"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/08X10000000018920300"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784088820163"/>
+      <dc:description> 2019</dc:description>
+    </item>
+    <item>
+      <title>Chainsaw man.</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I031890077</link>
+      <description><![CDATA[<p>3,VIZ Media LLC,2021,9781974709953<p><ul><li>タイトル：Chainsaw man.</li><li>責任表示：Tatsuki Fujimoto</li><li>シリーズ名：Shonen Jump manga</li><li>各巻タイトル：Kill Denji</li></ul>]]></description>
+      <author>藤本, タツキ,Tatsuki Fujimoto</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I031890077</guid>
+      <pubDate>Mon, 3 Jun 2024 19:46:28 +0900</pubDate>
+      <dc:title>Chainsaw man.</dc:title>
+      <dc:creator>藤本, タツキ</dc:creator>
+      <dcndl:creatorTranscription>フジモト, タツキ</dcndl:creatorTranscription>
+      <dcndl:volume>3</dcndl:volume>
+      <dcndl:edition>Shonen Jump manga edition</dcndl:edition>
+      <dcndl:seriesTitle>Shonen Jump manga</dcndl:seriesTitle>
+      <dcndl:volumeTitle>Kill Denji</dcndl:volumeTitle>
+      <dc:publisher>VIZ Media LLC</dc:publisher>
+      <dcndl:publicationPlace>US</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2021</dc:date>
+      <dcterms:issued>[2021]</dcterms:issued>
+      <dc:extent>191 pages</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9781974709953</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9781974709953</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">031890077</dc:identifier>
+      <dc:identifier xsi:type="dcndl:OCLCNO">1238028280</dc:identifier>
+      <dc:subject>Supernatural--Comic books, strips, etc</dc:subject>
+      <dcndl:genre>Manga</dcndl:genre>
+      <dc:subject xsi:type="dcndl:NDLC">Y84</dc:subject>
+      <dc:subject xsi:type="dcterms:LCC">PN6790.J34</dc:subject>
+      <dc:subject xsi:type="dcterms:DDC">741.5/952</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>Printed 'manga-style' in the authentic Japanese right-to-left format</dc:description>
+      <dc:description>"First published in Japan in 2018 by SHUEISHA Inc., Tokyo."--Colophon</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I031890077"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971996310423518216"/>
+      <dc:description> 2021</dc:description>
+    </item>
+  </channel>
+</rss>

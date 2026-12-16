@@ -194,6 +194,24 @@
       ]
     },
     {
+      "key": "openbd",
+      "name": "openBD",
+      "summary": "Japanese books and manga volumes from openBD and the National Diet Library: volume numbers, series, authors, publishers, page counts and ISBN lookups, with covers and descriptions where publishers supply them.",
+      "image": "ghcr.io/bookorbit/openbd-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/openbd",
+      "homepage": "https://openbd.jp",
+      "color": "#8cc9f0",
+      "mediaTypes": [
+        "book",
+        "comic"
+      ],
+      "languages": [
+        "ja"
+      ]
+    },
+    {
       "key": "romanceio",
       "name": "Romance.io",
       "summary": "Romance books from Romance.io: community topics, ratings and steam/spice levels.",
