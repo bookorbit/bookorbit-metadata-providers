@@ -176,6 +176,21 @@
       "languages": []
     },
     {
+      "key": "mangadex",
+      "name": "MangaDex",
+      "summary": "Manga, manhwa and manhua from MangaDex: English titles and descriptions, creators, genres, ratings and per-volume covers. Reads the volume number from the book's title.",
+      "image": "ghcr.io/bookorbit/mangadex-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/mangadex",
+      "homepage": "https://mangadex.org",
+      "color": "#ff6740",
+      "mediaTypes": [
+        "comic"
+      ],
+      "languages": []
+    },
+    {
       "key": "moly",
       "name": "Moly",
       "summary": "Hungarian books and audiobooks from moly.hu: descriptions, series, editions with ISBNs and covers, narrators, tags and ratings.",
