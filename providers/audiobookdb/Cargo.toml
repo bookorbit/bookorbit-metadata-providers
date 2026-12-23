@@ -1,0 +1,36 @@
+[package]
+name = "audiobookdb-provider"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "audiobookdb_provider"
+path = "src/lib.rs"
+
+# The binary is `provider` whatever you rename the package to, so the Dockerfile needs no edit.
+[[bin]]
+name = "provider"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+html-escape = "0.2"
+httpdate = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+# Size over speed: the service waits on the network, not the CPU.
+opt-level = "z"
+panic = "abort"
+strip = true

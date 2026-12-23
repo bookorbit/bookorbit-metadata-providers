@@ -1,0 +1,90 @@
+{
+  "id": "rYHaFMg86Yen",
+  "title": "Andorra: The Leah Chronicles",
+  "subtitle": null,
+  "description": "A short synthetic fixture description used to test text mapping.",
+  "coverImage": {
+    "url": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992",
+    "sourceUrl": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992/source.jpg:book",
+    "width": 2400,
+    "height": 2400
+  },
+  "images": [
+    {
+      "url": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992",
+      "sourceUrl": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992/source.jpg:book",
+      "width": 2400,
+      "height": 2400
+    }
+  ],
+  "people": [
+    {
+      "role": {
+        "name": "Author"
+      },
+      "person": {
+        "name": "Devon C. Ford"
+      }
+    }
+  ],
+  "series": [
+    {
+      "ordinal": "7",
+      "position": {
+        "value": "7",
+        "label": "7"
+      },
+      "series": {
+        "title": "After It Happened"
+      }
+    }
+  ],
+  "genres": [
+    {
+      "title": "Science Fiction"
+    },
+    {
+      "title": "Fantasy"
+    },
+    {
+      "title": "Action & Adventure"
+    }
+  ],
+  "releases": [
+    {
+      "id": "wLfkpFLWFidp",
+      "title": "Andorra: the Leah Chronicles",
+      "abridged": false,
+      "isbn": "9781772307863",
+      "duration": "08:33:57",
+      "releaseDate": "2018-12-18T00:00:00Z",
+      "language": {
+        "name": "English"
+      },
+      "publishers": [
+        {
+          "name": "Podium Audio",
+          "creditedName": "Podium Audio"
+        }
+      ],
+      "people": [
+        {
+          "role": {
+            "name": "Narrator"
+          },
+          "person": {
+            "name": "Kate Reading"
+          }
+        }
+      ],
+      "images": [
+        {
+          "url": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992",
+          "sourceUrl": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992/source.jpg:book",
+          "width": 2400,
+          "height": 2400
+        }
+      ]
+    }
+  ]
+}
