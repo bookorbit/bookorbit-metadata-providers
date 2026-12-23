@@ -10,6 +10,7 @@ release.
 
 | Provider | What it covers | Image |
 |---|---|---|
+| [AudiobookDB](providers/audiobookdb) | Audiobook metadata from [AudiobookDB](https://audiobookdb.org): descriptions, narrators, publishers, series, ISBNs and runtimes | `ghcr.io/bookorbit/audiobookdb-provider` |
 | [AudioSilo](providers/audiosilo) | Audiobook metadata from the [AudioSilo Meta](https://meta.audiosilo.app) community catalogue | `ghcr.io/bookorbit/audiosilo-provider` |
 | [BnF](providers/bnf) | French books from the [Bibliothèque nationale de France](https://catalogue.bnf.fr): authors, editions, ISBN lookups, summaries, subjects, series and covers | `ghcr.io/bookorbit/bnf-provider` |
 | [Douban](providers/douban) | Chinese books from [book.douban.com](https://book.douban.com): titles, authors, publishers, ratings, ISBN lookups. No covers, which Douban serves only to its own pages | `ghcr.io/bookorbit/douban-provider` |
