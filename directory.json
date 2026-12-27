@@ -2,6 +2,21 @@
   "version": 1,
   "providers": [
     {
+      "key": "audiobookdb",
+      "name": "AudiobookDB",
+      "summary": "Audiobook metadata from AudiobookDB: titles, authors, narrators, publishers, series, descriptions, ISBNs and runtimes. Requires an AUDIOBOOKDB_API_KEY; see the provider README.",
+      "image": "ghcr.io/bookorbit/audiobookdb-provider",
+      "version": "0.1.0",
+      "port": 8080,
+      "docsUrl": "https://github.com/bookorbit/bookorbit-metadata-providers/tree/main/providers/audiobookdb",
+      "homepage": "https://audiobookdb.org",
+      "color": "#f287e7",
+      "mediaTypes": [
+        "audiobook"
+      ],
+      "languages": []
+    },
+    {
       "key": "audiosilo",
       "name": "AudioSilo",
       "summary": "Audiobook metadata from AudioSilo Meta's community catalogue: descriptions, narrators, runtimes, identifiers, genres and series.",

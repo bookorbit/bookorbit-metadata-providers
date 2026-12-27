@@ -1,0 +1,40 @@
+{
+  "id": "wLfkpFLWFidp",
+  "title": "Andorra: the Leah Chronicles",
+  "subtitle": "After It Happened, Book 7",
+  "abridged": false,
+  "isbn": "9781772307863",
+  "duration": "08:33:57",
+  "releaseDate": "2018-12-18T00:00:00Z",
+  "language": {
+    "name": "English"
+  },
+  "publishers": [
+    {
+      "name": "Podium Audio",
+      "creditedName": "Podium Audio"
+    }
+  ],
+  "people": [
+    {
+      "role": {
+        "name": "Narrator"
+      },
+      "person": {
+        "name": "Kate Reading"
+      }
+    }
+  ],
+  "images": [
+    {
+      "url": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992",
+      "sourceUrl": "https://cdn.audiobookdb.org/8411269df7555beb13a53e9d4822f424f4f05c32e3ada5b1bc11f7f8fabba992/source.jpg:book",
+      "width": 2400,
+      "height": 2400
+    }
+  ],
+  "book": {
+    "id": "rYHaFMg86Yen",
+    "title": "Andorra: The Leah Chronicles"
+  }
+}
