@@ -4,7 +4,7 @@ use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
 use reqwest::header::{
-    HeaderMap, HeaderName, HeaderValue, ACCEPT, CONTENT_TYPE, RETRY_AFTER, USER_AGENT,
+    HeaderMap, HeaderName, HeaderValue, ACCEPT, CONTENT_TYPE, LOCATION, RETRY_AFTER,
 };
 use reqwest::{Client, Method, StatusCode, Url};
 use serde::de::DeserializeOwned;
@@ -14,17 +14,16 @@ use tokio::sync::Mutex;
 use tokio::time::{sleep_until, Instant};
 
 use crate::logging::Logger;
-use crate::mapping::{self, Book, BookMetadata, Release};
+use crate::mapping::{self, Book, BookMetadata, Release, RolePerson};
+use crate::VERSION;
 
-pub const USER_AGENT_VALUE: &str =
-    "bookorbit-audiobookdb-provider/0.1.0 (+https://github.com/bookorbit/bookorbit-metadata-providers)";
 pub const MIN_CALL_INTERVAL: Duration = Duration::from_millis(300);
 
 const MAX_RETRY_AFTER_SECONDS: u64 = 24 * 60 * 60;
 const MAX_BODY_BYTES: usize = 8 << 20;
 const MAX_HYDRATED_BOOKS: usize = 5;
-const MAX_RESULTS: usize = 5;
 const MAX_ISBN_PAGES: usize = 10;
+const MAX_MERGE_HOPS: usize = 3;
 const BOOK_INCLUDE_VALUE: &str = "people,releases,series,genres,images";
 
 #[derive(Debug, Clone, PartialEq)]
@@ -63,6 +62,7 @@ pub struct Query {
 #[derive(Debug, Default, Deserialize)]
 struct SearchHit {
     id: Option<String>,
+    people: Option<Vec<RolePerson>>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -164,6 +164,9 @@ impl AudioBookDb {
         let http = Client::builder()
             .timeout(http_timeout)
             .redirect(reqwest::redirect::Policy::none())
+            .user_agent(format!(
+                "bookorbit-audiobookdb-provider/{VERSION} (+https://github.com/bookorbit/bookorbit-metadata-providers)"
+            ))
             .build()
             .expect("could not build the HTTP client");
         let api_key = HeaderValue::from_str(api_key.trim())
@@ -329,45 +332,23 @@ impl AudioBookDb {
     ) -> Result<SearchAnswer, SourceError> {
         let title = query.title.trim();
         let author = query.author.trim();
-        let mut search_query = title.to_string();
-        if search_query.chars().count() < 3 && !author.is_empty() {
-            search_query = format!("{title} {author}");
-        }
-        if search_query.chars().count() < 3 {
+        // AudiobookDB takes three bytes or more, or anything with a letter or digit.
+        if title.len() < 3 && !title.chars().any(char::is_alphanumeric) {
             return Ok(SearchAnswer::default());
         }
 
         before_deadline(deadline, self.ensure_proof()).await?;
-        let hits = before_deadline(deadline, self.fetch_search_hits(&search_query)).await?;
-
-        let mut book_ids = Vec::new();
-        let mut seen_books = HashSet::new();
-        for hit in &hits {
-            let Some(id) = hit
-                .id
-                .as_deref()
-                .map(str::trim)
-                .filter(|id| mapping::is_valid_id(id))
-            else {
-                continue;
-            };
-            if seen_books.insert(id.to_string()) {
-                book_ids.push(id.to_string());
-                if book_ids.len() >= MAX_HYDRATED_BOOKS {
-                    break;
-                }
-            }
+        let mut book_ids = self.find_books(title, author, deadline).await?;
+        // A search returns ten books at most, so a common title can leave the author's own out.
+        if book_ids.is_empty() && !author.is_empty() {
+            let both = format!("{title} {author}");
+            book_ids = self.find_books(&both, author, deadline).await?;
         }
         if book_ids.is_empty() {
-            if hits.is_empty() {
-                return Ok(SearchAnswer::default());
-            }
-            return Err(SourceError::Failed(
-                "audiobookdb search returned no valid book ids".to_string(),
-            ));
+            return Ok(SearchAnswer::default());
         }
 
-        let cap = query.limit.clamp(1, 50).min(MAX_RESULTS);
+        let cap = query.limit.clamp(1, 50);
         let mut matches = Vec::new();
         let mut seen_releases = HashSet::new();
         let mut succeeded = 0usize;
@@ -435,6 +416,39 @@ impl AudioBookDb {
         })
     }
 
+    /// The books a search for `text` finds by `author`, best first, no more than get hydrated.
+    async fn find_books(
+        &self,
+        text: &str,
+        author: &str,
+        deadline: Instant,
+    ) -> Result<Vec<String>, SourceError> {
+        let hits = before_deadline(deadline, self.fetch_search_hits(text)).await?;
+        let valid: Vec<(&str, &SearchHit)> = hits
+            .iter()
+            .filter_map(|hit| {
+                let id = hit.id.as_deref()?.trim();
+                mapping::is_valid_id(id).then_some((id, hit))
+            })
+            .collect();
+        if valid.is_empty() && !hits.is_empty() {
+            return Err(SourceError::Failed(
+                "audiobookdb search returned no valid book ids".to_string(),
+            ));
+        }
+        let mut seen = HashSet::new();
+        Ok(valid
+            .into_iter()
+            .filter(|(_, hit)| {
+                let authors = mapping::author_names(hit.people.as_deref().unwrap_or_default());
+                mapping::author_matches_request(author, &authors)
+            })
+            .filter(|(id, _)| seen.insert(*id))
+            .map(|(id, _)| id.to_string())
+            .take(MAX_HYDRATED_BOOKS)
+            .collect())
+    }
+
     async fn hydrate_release(
         &self,
         release_id: &str,
@@ -447,6 +461,8 @@ impl AudioBookDb {
             Err(SourceError::NotFound) => return Ok(None),
             Err(error) => return Err(error),
         };
+        // A merged release answers as the one that survived it.
+        let release_id = detail.id.as_deref().map(str::trim).unwrap_or_default();
         if detail.is_hidden == Some(true)
             || (reject_hidden_parent
                 && detail.book.as_ref().and_then(|book| book.is_hidden) == Some(true))
@@ -503,7 +519,7 @@ impl AudioBookDb {
         deadline: Instant,
     ) -> Result<SearchAnswer, SourceError> {
         before_deadline(deadline, self.ensure_proof()).await?;
-        let cap = query.limit.clamp(1, 50).min(MAX_RESULTS);
+        let cap = query.limit.clamp(1, 50);
         let release_ids = self.isbn_release_ids(query.isbn.trim(), deadline).await?;
         if release_ids.is_empty() {
             return Ok(SearchAnswer::default());
@@ -511,26 +527,43 @@ impl AudioBookDb {
 
         let mut book_cache: HashMap<String, Option<Arc<Book>>> = HashMap::new();
         let mut matches = Vec::new();
+        let mut seen = HashSet::new();
+        let mut last_failure = None;
         for release_id in release_ids {
             if matches.len() >= cap {
                 break;
             }
             if Instant::now() >= deadline {
-                return Err(SourceError::Failed(
+                last_failure = Some(SourceError::Failed(
                     "audiobookdb search timed out".to_string(),
                 ));
+                break;
             }
-            if let Some(candidate) = self
+            let hydrated = self
                 .hydrate_release(&release_id, deadline, Some(&mut book_cache), false)
-                .await?
-            {
-                matches.push(candidate);
+                .await;
+            match hydrated {
+                Ok(Some(candidate)) => {
+                    // Two merged releases can lead to the same survivor.
+                    if seen.insert(candidate.provider_id.clone()) {
+                        matches.push(candidate);
+                    }
+                }
+                Ok(None) => {}
+                Err(
+                    error @ (SourceError::RateLimited { .. } | SourceError::Unauthorized { .. }),
+                ) => return Err(error),
+                Err(error) => last_failure = Some(error),
             }
         }
-        Ok(SearchAnswer {
-            matches,
-            partial: false,
-        })
+        // With nothing to show, a failure is an error rather than an empty answer.
+        match last_failure {
+            Some(error) if matches.is_empty() => Err(error),
+            failure => Ok(SearchAnswer {
+                matches,
+                partial: failure.is_some(),
+            }),
+        }
     }
 
     async fn isbn_release_ids(
@@ -646,14 +679,8 @@ impl AudioBookDb {
     }
 
     async fn fetch_book(&self, id: &str) -> Result<Book, SourceError> {
-        let encoded = percent_encode_path(id);
-        let url = Url::parse(&format!(
-            "{}/books/{encoded}?include={BOOK_INCLUDE_VALUE}",
-            self.base
-        ))
-        .map_err(|_| SourceError::Failed("invalid audiobookdb base URL".to_string()))?;
-        let response = self.send(Method::GET, url, None).await?;
-        let book: Book = self.decode_json(response, "book")?;
+        let include = format!("?include={BOOK_INCLUDE_VALUE}");
+        let book: Book = self.fetch_record("books", id, &include, "book").await?;
         if book.merged_into.is_some() {
             return Err(SourceError::Failed(
                 "audiobookdb book response is merged".to_string(),
@@ -673,11 +700,7 @@ impl AudioBookDb {
     }
 
     async fn fetch_release(&self, id: &str) -> Result<Release, SourceError> {
-        let encoded = percent_encode_path(id);
-        let url = Url::parse(&format!("{}/releases/{encoded}", self.base))
-            .map_err(|_| SourceError::Failed("invalid audiobookdb base URL".to_string()))?;
-        let response = self.send(Method::GET, url, None).await?;
-        let release: Release = self.decode_json(response, "release")?;
+        let release: Release = self.fetch_record("releases", id, "", "release").await?;
         let valid_id = release
             .id
             .as_deref()
@@ -691,6 +714,32 @@ impl AudioBookDb {
         Ok(release)
     }
 
+    /// One book or release by id. A merged record answers with a redirect to the survivor. Only the
+    /// id is read from `Location`, and it is requested on the configured base, so the key goes
+    /// nowhere else.
+    async fn fetch_record<T: DeserializeOwned>(
+        &self,
+        collection: &str,
+        id: &str,
+        query: &str,
+        operation: &str,
+    ) -> Result<T, SourceError> {
+        let mut id = id.to_string();
+        for _ in 0..=MAX_MERGE_HOPS {
+            let encoded = percent_encode_path(&id);
+            let url = Url::parse(&format!("{}/{collection}/{encoded}{query}", self.base))
+                .map_err(|_| SourceError::Failed("invalid audiobookdb base URL".to_string()))?;
+            let response = self.send(Method::GET, url, None).await?;
+            match survivor_id(&response, collection) {
+                Some(survivor) if survivor != id => id = survivor,
+                _ => return self.decode_json(response, operation),
+            }
+        }
+        Err(SourceError::Failed(format!(
+            "audiobookdb {operation} redirected too many times"
+        )))
+    }
+
     async fn send(
         &self,
         method: Method,
@@ -702,7 +751,6 @@ impl AudioBookDb {
             .http
             .request(method, url)
             .header(HeaderName::from_static("x-api-key"), self.api_key.clone())
-            .header(USER_AGENT, HeaderValue::from_static(USER_AGENT_VALUE))
             .header(ACCEPT, HeaderValue::from_static("application/json"));
         if let Some(body) = body {
             request = request
@@ -798,6 +846,18 @@ impl AudioBookDb {
         };
         SourceError::Failed(format!("audiobookdb {operation} {reason}"))
     }
+}
+
+/// The id a redirect within `collection` points at.
+fn survivor_id(response: &RawResponse, collection: &str) -> Option<String> {
+    if !response.status.is_redirection() {
+        return None;
+    }
+    let location = response.headers.get(LOCATION)?.to_str().ok()?;
+    let path = location.split(['?', '#']).next()?.trim_end_matches('/');
+    let mut segments = path.rsplit('/');
+    let id = segments.next()?;
+    (segments.next() == Some(collection) && mapping::is_valid_id(id)).then(|| id.to_string())
 }
 
 pub fn parse_retry_after(headers: &HeaderMap, now: SystemTime) -> Option<u64> {

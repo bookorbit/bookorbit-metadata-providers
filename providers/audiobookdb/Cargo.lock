@@ -15,6 +15,7 @@ dependencies = [
  "axum",
  "html-escape",
  "httpdate",
+ "icu_normalizer",
  "reqwest",
  "serde",
  "serde_json",

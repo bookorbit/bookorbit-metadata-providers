@@ -1,6 +1,9 @@
 [
   {
     "id": "rYHaFMg86Yen",
-    "title": "Andorra: The Leah Chronicles"
+    "title": "Andorra: The Leah Chronicles",
+    "people": [
+      { "role": { "name": "Author" }, "person": { "name": "Devon C. Ford" } }
+    ]
   }
 ]

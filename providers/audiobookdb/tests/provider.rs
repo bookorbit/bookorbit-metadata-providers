@@ -318,7 +318,7 @@ async fn author_filter_is_tolerant_and_keeps_books_without_author_credits() {
 }
 
 #[tokio::test]
-async fn short_queries_validate_and_short_title_with_author_is_searched_together() {
+async fn short_titles_are_searched_as_they_are() {
     let mock = MockServer::start().await;
     let (logger, _) = capture_logger();
     let app = fast_app(&mock.base_url, logger);
@@ -332,16 +332,11 @@ async fn short_queries_validate_and_short_title_with_author_is_searched_together
         StatusCode::BAD_REQUEST
     );
 
-    let response = get(&app, "/search?query=A", None).await;
+    // AudiobookDB refuses a query this short with no letter or digit in it.
+    let response = get(&app, &search_uri(&[("query", "?!")]), None).await;
     assert_eq!(response.status, StatusCode::OK);
     assert_eq!(response.json(), json!({"matches": []}));
-    let response = get(&app, "/search?query=Ab", None).await;
-    assert_eq!(response.status, StatusCode::OK);
-    assert_eq!(response.json(), json!({"matches": []}));
-    assert!(
-        mock.requests().is_empty(),
-        "queries under three characters must not contact the source"
-    );
+    assert!(mock.requests().is_empty());
 
     {
         let mut state = mock.state();
@@ -350,12 +345,7 @@ async fn short_queries_validate_and_short_title_with_author_is_searched_together
             .books
             .insert("rYHaFMg86Yen".to_string(), book_response(fixture_book()));
     }
-    let response = get(
-        &app,
-        &search_uri(&[("query", "Ab"), ("author", "Devon C. Ford")]),
-        None,
-    )
-    .await;
+    let response = get(&app, &search_uri(&[("query", "It")]), None).await;
     assert_eq!(response.status, StatusCode::OK);
     assert_eq!(response.json()["matches"].as_array().unwrap().len(), 1);
     let search_request = mock
@@ -365,8 +355,75 @@ async fn short_queries_validate_and_short_title_with_author_is_searched_together
         .expect("search request");
     assert_eq!(
         search_request.body,
-        Some(json!({"q": "Ab Devon C. Ford", "type": "books"}))
+        Some(json!({"q": "It", "type": "books"}))
     );
+}
+
+#[tokio::test]
+async fn author_is_filtered_on_the_hits_before_the_five_book_cut() {
+    let mock = MockServer::start().await;
+    let book_ids: Vec<String> = (1..=7).map(|n| id('b', n)).collect();
+    let release_id = id('r', 7);
+    let found: Vec<Value> = book_ids
+        .iter()
+        .enumerate()
+        .map(|(index, book_id)| {
+            let name = if index == 6 { "Jo Nesbo" } else { "Someone Else" };
+            json!({"id": book_id, "people": [{"role": {"name": "Author"}, "person": {"name": name}}]})
+        })
+        .collect();
+    let mut book = adapted_book(&book_ids[6], &[&release_id]);
+    book["people"] = json!([{"role": {"name": "Author"}, "person": {"name": "Jo Nesbo"}}]);
+    {
+        let mut state = mock.state();
+        state.search = Some(MockResponse::json(Value::Array(found)));
+        state.books.insert(book_ids[6].clone(), book_response(book));
+    }
+    let (logger, _) = capture_logger();
+    let app = fast_app(&mock.base_url, logger);
+
+    let response = get(
+        &app,
+        &search_uri(&[("query", "The Snowman"), ("author", "Jo Nesb\u{f8}")]),
+        None,
+    )
+    .await;
+    assert_eq!(response.status, StatusCode::OK);
+    assert_eq!(response.json()["matches"][0]["providerId"], release_id);
+    assert_eq!(mock.calls("POST", "/api/search"), 1);
+    assert_eq!(mock.book_calls(&book_ids[0]), 0);
+}
+
+#[tokio::test]
+async fn author_missing_from_the_title_search_gets_one_combined_search() {
+    let mock = MockServer::start().await;
+    let book_id = id('b', 1);
+    {
+        let mut state = mock.state();
+        state.search = Some(MockResponse::json(json!([{
+            "id": book_id,
+            "people": [{"role": {"name": "Author"}, "person": {"name": "Someone Else"}}]
+        }])));
+    }
+    let (logger, _) = capture_logger();
+    let app = fast_app(&mock.base_url, logger);
+
+    let response = get(
+        &app,
+        &search_uri(&[("query", "Home"), ("author", "Marilynne Robinson")]),
+        None,
+    )
+    .await;
+    assert_eq!(response.status, StatusCode::OK);
+    assert_eq!(response.json(), json!({"matches": []}));
+    let queries: Vec<Value> = mock
+        .requests()
+        .into_iter()
+        .filter(|request| request.path == "/api/search")
+        .map(|request| request.body.expect("search body")["q"].clone())
+        .collect();
+    assert_eq!(queries, vec!["Home", "Home Marilynne Robinson"]);
+    assert_eq!(mock.book_calls(&book_id), 0);
 }
 
 #[tokio::test]
@@ -403,16 +460,13 @@ async fn limit_clamps_and_release_fanout_is_capped() {
     .await;
     assert_eq!(response.status, StatusCode::OK);
     let matches = response.json()["matches"].as_array().unwrap().clone();
-    assert_eq!(matches.len(), 5);
+    assert_eq!(matches.len(), 7);
     assert_eq!(
         matches
             .iter()
             .map(|candidate| candidate["providerId"].as_str().unwrap())
             .collect::<Vec<_>>(),
-        release_ids[..5]
-            .iter()
-            .map(String::as_str)
-            .collect::<Vec<_>>()
+        release_ids.iter().map(String::as_str).collect::<Vec<_>>()
     );
 
     let response = get(
@@ -823,7 +877,7 @@ async fn isbn_search_has_no_title_fallback_and_handles_empty_or_bad_lists() {
 }
 
 #[tokio::test]
-async fn isbn_search_aborts_when_release_hydration_fails() {
+async fn isbn_search_fails_when_no_release_can_be_hydrated() {
     let mock = MockServer::start().await;
     let release_id = id('r', 1);
     let book_id = id('b', 1);
@@ -849,6 +903,42 @@ async fn isbn_search_aborts_when_release_hydration_fails() {
     assert_eq!(response.status, StatusCode::BAD_GATEWAY);
     assert_eq!(mock.release_calls(&release_id), 1);
     assert_eq!(mock.book_calls(&book_id), 0);
+}
+
+#[tokio::test]
+async fn isbn_search_reports_partial_when_one_release_fails() {
+    let mock = MockServer::start().await;
+    let broken = id('r', 1);
+    let working = id('r', 2);
+    let book_id = id('b', 1);
+    {
+        let mut state = mock.state();
+        state.release_list.insert(
+            String::new(),
+            MockResponse::json(json!([{"id": broken}, {"id": working}])),
+        );
+        state.releases.insert(
+            broken.clone(),
+            MockResponse::raw(500, r#"{"error":"down"}"#),
+        );
+        state.releases.insert(
+            working.clone(),
+            release_response(adapted_release(&working, &book_id)),
+        );
+        state.books.insert(
+            book_id.clone(),
+            book_response(adapted_book(&book_id, &[&working])),
+        );
+    }
+    let (logger, _) = capture_logger();
+    let app = fast_app(&mock.base_url, logger);
+
+    let response = get(&app, &search_uri(&[("isbn", "9781772307863")]), None).await;
+    assert_eq!(response.status, StatusCode::OK);
+    let body = response.json();
+    assert_eq!(body["partial"], true);
+    assert_eq!(body["matches"].as_array().unwrap().len(), 1);
+    assert_eq!(body["matches"][0]["providerId"], working);
 }
 
 #[tokio::test]
@@ -1695,52 +1785,103 @@ async fn upstream_429_retry_after_401_403_5xx_and_redirects_map_correctly() {
 }
 
 #[tokio::test]
-async fn redirects_are_rejected_without_following_or_leaking_api_key() {
+async fn merged_records_answer_as_the_survivor() {
+    let mock = MockServer::start().await;
+    let old_release = id('r', 1);
+    let new_release = id('r', 2);
+    let old_book = id('b', 1);
+    let new_book = id('b', 2);
+    {
+        let mut state = mock.state();
+        state.releases.insert(
+            old_release.clone(),
+            MockResponse::status(301).header("Location", &format!("/api/releases/{new_release}")),
+        );
+        state.releases.insert(
+            new_release.clone(),
+            release_response(adapted_release(&new_release, &old_book)),
+        );
+        state.books.insert(
+            old_book.clone(),
+            MockResponse::status(301).header("Location", &format!("/api/books/{new_book}")),
+        );
+        state.books.insert(
+            new_book.clone(),
+            book_response(adapted_book(&new_book, &[&new_release])),
+        );
+    }
+    let (logger, _) = capture_logger();
+    let app = fast_app(&mock.base_url, logger);
+
+    let response = get(&app, &format!("/book/{old_release}"), None).await;
+    assert_eq!(response.status, StatusCode::OK);
+    assert_eq!(response.json()["providerId"], new_release);
+    assert_eq!(mock.release_calls(&new_release), 1);
+    assert_eq!(mock.book_calls(&new_book), 1);
+}
+
+#[tokio::test]
+async fn redirects_never_take_the_api_key_off_the_configured_base() {
     let mock = MockServer::start().await;
     let evil = MockServer::start().await;
     let hit = id('s', 1);
-    let after = id('s', 2);
-    let cross = id('x', 1);
+    let survivor = id('s', 2);
     {
         let mut state = mock.state();
         state.search = Some(MockResponse::json(hits(std::slice::from_ref(&hit))));
         state.books.insert(
             hit.clone(),
-            MockResponse::status(302).header("Location", &format!("/api/books/{after}")),
+            MockResponse::status(301)
+                .header("Location", &format!("{}/books/{survivor}", evil.base_url)),
         );
         state.books.insert(
-            after.clone(),
-            book_response(adapted_book(&after, &[&id('r', 1)])),
+            survivor.clone(),
+            book_response(adapted_book(&survivor, &[&id('r', 1)])),
         );
     }
     let (logger, logs) = capture_logger();
     let app = fast_app(&mock.base_url, logger);
 
     let response = get(&app, &search_uri(&[("query", "Andorra")]), None).await;
-    assert_eq!(response.status, StatusCode::BAD_GATEWAY);
-    assert_eq!(mock.book_calls(&hit), 1);
-    assert_eq!(mock.book_calls(&after), 0);
-    let logs = logs.lock().unwrap().join("\n");
-    assert!(logs.contains("answered 302"));
-    assert!(!logs.contains(KEY));
-
-    {
-        let mut state = mock.state();
-        state.search = Some(MockResponse::json(hits(std::slice::from_ref(&cross))));
-        state.books.insert(
-            cross.clone(),
-            MockResponse::status(302).header(
-                "Location",
-                &format!("{}/books/{}", evil.base_url, id('z', 1)),
-            ),
-        );
-    }
-    let response = get(&app, &search_uri(&[("query", "Andorra")]), None).await;
-    assert_eq!(response.status, StatusCode::BAD_GATEWAY);
+    assert_eq!(response.status, StatusCode::OK);
+    assert_eq!(response.json()["matches"].as_array().unwrap().len(), 1);
+    assert_eq!(mock.book_calls(&survivor), 1);
     assert!(
         evil.requests().is_empty(),
-        "cross-origin redirect target must never be contacted"
+        "a redirect target must never be contacted"
     );
+    assert!(!logs.lock().unwrap().join("\n").contains(KEY));
+}
+
+#[tokio::test]
+async fn redirects_that_name_no_record_or_loop_are_failures() {
+    let mock = MockServer::start().await;
+    let elsewhere = id('r', 1);
+    let looped_a = id('r', 2);
+    let looped_b = id('r', 3);
+    {
+        let mut state = mock.state();
+        state.releases.insert(
+            elsewhere.clone(),
+            MockResponse::status(302).header("Location", "/login"),
+        );
+        for (from, to) in [(&looped_a, &looped_b), (&looped_b, &looped_a)] {
+            state.releases.insert(
+                from.clone(),
+                MockResponse::status(301).header("Location", &format!("/api/releases/{to}")),
+            );
+        }
+    }
+    let (logger, logs) = capture_logger();
+    let app = fast_app(&mock.base_url, logger);
+
+    for release in [&elsewhere, &looped_a] {
+        let response = get(&app, &format!("/book/{release}"), None).await;
+        assert_eq!(response.status, StatusCode::BAD_GATEWAY);
+    }
+    let logs = logs.lock().unwrap().join("\n");
+    assert!(logs.contains("answered 302"));
+    assert!(logs.contains("redirected too many times"));
 }
 
 #[tokio::test]

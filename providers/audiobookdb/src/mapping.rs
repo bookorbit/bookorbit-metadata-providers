@@ -1,10 +1,26 @@
 use std::collections::HashSet;
 
+use icu_normalizer::DecomposingNormalizerBorrowed;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
 const MAX_DESCRIPTION_CHARS: usize = 50_000;
 const MAX_IMAGE_DIMENSION: u64 = u32::MAX as u64;
+/// Audible writes some credits into the name itself, as in "Shane Salk - producer".
+const CREDIT_ROLES: [&str; 12] = [
+    "adapter",
+    "adaptor",
+    "afterword",
+    "contributor",
+    "director",
+    "editor",
+    "foreword",
+    "illustrator",
+    "introduction",
+    "narrator",
+    "producer",
+    "translator",
+];
 
 /// One record in the shape BookOrbit reads.
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
@@ -360,52 +376,108 @@ fn map_release(shared: &SharedFields, release: &Release, release_id: &str) -> Bo
 }
 
 pub fn book_authors(book: &Book) -> Vec<String> {
-    role_names(&book.people, "author")
+    author_names(&book.people)
 }
 
-/// Matches an author query against credited authors. Semicolon-separated
-/// segments are handled first; a segment containing a comma matches as one
-/// credit before commas are treated as separators.
-pub fn author_matches_request(author: &str, credited: &[String]) -> bool {
-    let credited: Vec<String> = credited
+/// Credited authors. A name that carries another role is left out unless no other name remains.
+pub fn author_names(people: &[RolePerson]) -> Vec<String> {
+    let names = role_names(people, "author");
+    let authors: Vec<String> = names
         .iter()
-        .map(|name| normalize_name(name))
-        .filter(|name| !name.is_empty())
+        .filter(|name| without_credit_role(name).is_none())
+        .cloned()
         .collect();
-    if credited.is_empty() {
-        return true;
+    if !authors.is_empty() {
+        return authors;
     }
-    let trimmed = author.trim();
-    if trimmed.is_empty() {
-        return true;
-    }
-    trimmed
-        .split(';')
-        .map(str::trim)
-        .filter(|segment| !segment.is_empty())
-        .all(|segment| {
-            let whole = normalize_name(segment);
-            if !whole.is_empty() && credited.iter().any(|name| name == &whole) {
-                return true;
-            }
-            segment
-                .split(',')
-                .map(str::trim)
-                .filter(|name| !name.is_empty())
-                .all(|name| {
-                    let name = normalize_name(name);
-                    name.is_empty() || credited.iter().any(|credit| credit == &name)
-                })
-        })
+    names
+        .iter()
+        .map(|name| without_credit_role(name).unwrap_or(name).to_string())
+        .collect()
 }
 
-fn normalize_name(name: &str) -> String {
-    // Ignore punctuation and spacing differences: R.C. Bray, R. C. Bray,
-    // RC Bray and Jean-Luc/Jeanluc compare equal.
-    name.to_lowercase()
+fn without_credit_role(name: &str) -> Option<&str> {
+    let (base, role) = name.rsplit_once(" - ")?;
+    let role = role.trim();
+    CREDIT_ROLES
+        .iter()
+        .any(|known| role.eq_ignore_ascii_case(known))
+        .then(|| base.trim_end())
+        .filter(|base| !base.is_empty())
+}
+
+/// Whether `author`, as a library writes it, names one of the credited authors. The two often differ
+/// in accents, "Last, First" order, initials or how much of the name is kept, so a credit matches
+/// when every word of the shorter name is found in the longer one.
+pub fn author_matches_request(author: &str, credited: &[String]) -> bool {
+    let wanted = name_words(author);
+    let credited: Vec<Vec<String>> = credited
+        .iter()
+        .map(|name| name_words(name))
+        .filter(|words| !words.is_empty())
+        .collect();
+    wanted.is_empty()
+        || credited.is_empty()
+        || credited.iter().any(|credit| same_name(&wanted, credit))
+}
+
+fn same_name(left: &[String], right: &[String]) -> bool {
+    // "Jean-Luc" and "Jeanluc" differ only in where the words break.
+    if left.concat() == right.concat() {
+        return true;
+    }
+    let (short, long) = if left.len() <= right.len() {
+        (left, right)
+    } else {
+        (right, left)
+    };
+    // Initials alone name nobody, so at least one word has to be the same in full.
+    short.iter().any(|word| long.contains(word))
+        && short
+            .iter()
+            .all(|word| long.iter().any(|other| same_word(word, other)))
+}
+
+/// Equal, or one is the other's initial.
+fn same_word(left: &str, right: &str) -> bool {
+    left == right
+        || (left.chars().count() == 1 && right.starts_with(left))
+        || (right.chars().count() == 1 && left.starts_with(right))
+}
+
+/// The lowercase words of a name, without accents or punctuation.
+fn name_words(name: &str) -> Vec<String> {
+    let mut folded = String::with_capacity(name.len());
+    for character in DecomposingNormalizerBorrowed::new_nfkd()
+        .normalize(name)
         .chars()
-        .filter(|character| character.is_alphanumeric())
-        .collect()
+        .flat_map(char::to_lowercase)
+    {
+        match character {
+            // Accents, split off by the decomposition, and apostrophes do not break a word.
+            '\u{0300}'..='\u{036f}' | '\'' | '\u{2018}' | '\u{2019}' => {}
+            // Letters that do not decompose.
+            '\u{00f8}' => folded.push('o'),
+            '\u{0142}' => folded.push('l'),
+            '\u{0111}' | '\u{00f0}' => folded.push('d'),
+            '\u{0127}' => folded.push('h'),
+            '\u{0131}' => folded.push('i'),
+            '\u{00e6}' => folded.push_str("ae"),
+            '\u{0153}' => folded.push_str("oe"),
+            '\u{00df}' => folded.push_str("ss"),
+            '\u{00fe}' => folded.push_str("th"),
+            // Punctuation beyond ASCII: middle dots, dashes, curly quotes and the CJK comma.
+            '\u{00b7}'
+            | '\u{30fb}'
+            | '\u{2010}'..='\u{2015}'
+            | '\u{201c}'
+            | '\u{201d}'
+            | '\u{3001}' => folded.push(' '),
+            other if other.is_ascii_punctuation() || other.is_whitespace() => folded.push(' '),
+            other => folded.push(other),
+        }
+    }
+    folded.split_whitespace().map(str::to_string).collect()
 }
 
 fn role_names(people: &[RolePerson], wanted_role: &str) -> Vec<String> {
@@ -1457,7 +1529,7 @@ mod tests {
         let credited = vec!["Martin Luther King, Jr.".to_string()];
         assert!(author_matches_request("Martin Luther King, Jr.", &credited));
         assert!(author_matches_request("martin luther king jr", &credited));
-        assert!(!author_matches_request("Martin Luther King", &credited));
+        assert!(author_matches_request("Martin Luther King", &credited));
         let credited = vec!["Devon C. Ford".to_string(), "R.C. Bray".to_string()];
         assert!(author_matches_request(
             "Devon C. Ford, R.C. Bray",
@@ -1479,6 +1551,67 @@ mod tests {
             "Jane Doe; Martin Luther King, Jr.",
             &credited
         ));
+    }
+
+    #[test]
+    fn author_filter_ignores_accents_word_order_and_initials() {
+        for (asked, credited) in [
+            ("Jo Nesb\u{f8}", "Jo Nesbo"),
+            ("Gabriel Garcia Marquez", "Gabriel Garc\u{ed}a M\u{e1}rquez"),
+            ("Gabriel Garc\u{ed}a M\u{e1}rquez", "Gabriel Garcia Marquez"),
+            ("Stanis\u{142}aw Lem", "Stanislaw Lem"),
+            ("Tolkien", "J.R.R. Tolkien"),
+            ("Tolkien, J.R.R.", "J.R.R. Tolkien"),
+            ("JRR Tolkien", "J. R. R. Tolkien"),
+            ("John Tolkien", "J.R.R. Tolkien"),
+            ("O\u{2019}Brien", "Tim O'Brien"),
+            ("Liu Cixin", "Cixin Liu"),
+            ("Brandon Sanderson, Janci Patterson", "Brandon Sanderson"),
+        ] {
+            assert!(
+                author_matches_request(asked, &[credited.to_string()]),
+                "{asked} should match {credited}"
+            );
+        }
+        for (asked, credited) in [
+            ("Stephen King", "Stephen Fry"),
+            ("J.K. Rowling", "J.K. Simmons"),
+            ("J. R.", "John Smith"),
+            ("John B. Smith", "John A. Smith"),
+            ("Robert Galbraith", "J.K. Rowling"),
+        ] {
+            assert!(
+                !author_matches_request(asked, &[credited.to_string()]),
+                "{asked} should not match {credited}"
+            );
+        }
+    }
+
+    #[test]
+    fn credits_with_another_role_are_not_authors_unless_they_are_the_only_names() {
+        let people = |names: &[&str]| -> Vec<RolePerson> {
+            names
+                .iter()
+                .map(|name| {
+                    serde_json::from_value(
+                        serde_json::json!({"role": {"name": "Author"}, "person": {"name": name}}),
+                    )
+                    .unwrap()
+                })
+                .collect()
+        };
+        assert_eq!(
+            author_names(&people(&["Charles Dickens", "Shane Salk - producer"])),
+            vec!["Charles Dickens"]
+        );
+        assert_eq!(
+            author_names(&people(&["Steve Cook - Adaptor"])),
+            vec!["Steve Cook"]
+        );
+        assert_eq!(
+            author_names(&people(&["Anne - Marie Smith"])),
+            vec!["Anne - Marie Smith"]
+        );
     }
 
     #[test]
@@ -1504,8 +1637,12 @@ mod tests {
             "Devon C. Ford; R.C. Bray",
             &["Devon C. Ford".to_string(), "R. C. Bray".to_string()]
         ));
-        assert!(!author_matches_request(
+        assert!(author_matches_request(
             "Devon C. Ford; R.C. Bray",
+            &["Devon C. Ford".to_string()]
+        ));
+        assert!(!author_matches_request(
+            "Jane Doe",
             &["Devon C. Ford".to_string()]
         ));
         assert!(author_matches_request("Jane Doe", &[]));
